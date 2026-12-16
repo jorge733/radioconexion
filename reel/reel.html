@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reel: 3 buenas noticias</title>
+<style>
+@font-face { font-family: 'Unica One'; src: url('UnicaOne-Regular.ttf'); }
+:root {
+  --night: #1b2420; --night-2: #141b18; --on: #f7f3ea; --on-2: #c9cdc3;
+  --accent: #e8b04a; --accent-2: #c77f0d; --ok: #7fc48a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--night); }
+body { font-family: 'Inter', sans-serif; color: var(--on); }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+  background: radial-gradient(120% 70% at 50% 0%, #26332d 0%, var(--night) 55%, var(--night-2) 100%); }
+
+/* ondas de radio decorativas */
+.waves { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.waves i { position: absolute; border: 3px solid var(--accent); border-radius: 50%;
+  transform: translate(-50%, -50%); opacity: 0; }
+
+.scene { position: absolute; inset: 0; opacity: 0; padding: 150px 90px 0; }
+.kicker { font-family: 'Unica One'; font-size: 52px; letter-spacing: .08em; color: var(--accent);
+  text-transform: uppercase; display: flex; align-items: center; gap: 22px; }
+.kicker b { display: inline-grid; place-items: center; width: 96px; height: 96px; border-radius: 50%;
+  background: var(--accent); color: var(--night); font-size: 64px; }
+h1 { font-family: 'Unica One'; text-transform: uppercase; font-weight: 400; line-height: .95; }
+.big { font-size: 150px; }
+.title { font-size: 112px; margin-top: 46px; }
+.lede { font-size: 50px; line-height: 1.3; color: var(--on-2); margin-top: 40px; font-weight: 500; }
+.lede strong { color: var(--on); font-weight: 700; }
+.stats { position: absolute; left: 90px; right: 90px; bottom: 330px; display: grid; gap: 30px; }
+.stat { background: rgba(247,243,234,.06); border: 2px solid rgba(232,176,74,.35); border-radius: 30px;
+  padding: 34px 44px; display: flex; align-items: baseline; gap: 30px; }
+.stat .n { font-family: 'Unica One'; font-size: 120px; color: var(--accent); line-height: 1; white-space: nowrap; }
+.stat .t { font-size: 42px; line-height: 1.25; color: var(--on); font-weight: 600; }
+.icon { position: absolute; right: 80px; top: 130px; width: 200px; height: 200px; }
+.src { position: absolute; left: 90px; right: 90px; bottom: 190px; font-size: 30px; color: var(--on-2); opacity: .75; }
+
+/* barra de progreso por noticia */
+#progress { position: absolute; left: 90px; right: 90px; top: 70px; display: flex; gap: 16px; }
+#progress div { flex: 1; height: 10px; border-radius: 10px; background: rgba(247,243,234,.18); overflow: hidden; }
+#progress span { display: block; height: 100%; width: 0; background: var(--accent); }
+
+#logo { position: absolute; left: 50%; bottom: 60px; width: 380px; transform: translateX(-50%); }
+.center { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 90px; }
+.pill { display: inline-block; margin-top: 60px; padding: 26px 50px; border-radius: 80px; background: var(--accent);
+  color: var(--night); font-size: 46px; font-weight: 800; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="waves" id="waves"></div>
+
+  <div id="progress"><div><span></span></div><div><span></span></div><div><span></span></div></div>
+
+  <!-- 0. Intro -->
+  <section class="scene center" id="s0">
+    <div class="kicker" style="justify-content:center">Para cerrar la semana</div>
+    <h1 class="big" style="margin-top:40px"><span style="color:var(--accent);font-size:330px;display:block;line-height:.9">3</span>buenas<br>noticias</h1>
+    <p class="lede" style="margin-top:50px">que quizás no viste</p>
+  </section>
+
+  <!-- 1. Paso de fauna -->
+  <section class="scene" id="s1">
+    <div class="kicker"><b>1</b> California, EE.UU.</div>
+    <svg class="icon" viewBox="0 0 100 100" fill="none" stroke="#e8b04a" stroke-width="4" stroke-linecap="round">
+      <path d="M4 40h92"/><path d="M14 40v50M86 40v50"/><path d="M14 90 Q50 50 86 90"/><path d="M30 40c0-10 8-14 14-12M56 40c0-12 10-16 18-10"/><path d="M4 90h92" stroke-dasharray="6 8"/>
+    </svg>
+    <h1 class="title">Un puente<br>solo para<br>animales</h1>
+    <p class="lede">Abrió el <strong>paso de fauna más grande del mundo</strong>, sobre una carretera de Los Ángeles. Pumas, linces y zorros ya pueden cruzar seguros.</p>
+    <div class="stats">
+      <div class="stat"><span class="n">10</span><span class="t">pistas de autopista<br>que ahora pueden cruzar</span></div>
+      <div class="stat"><span class="n">US$114 M</span><span class="t">de inversión</span></div>
+    </div>
+    <p class="src">Fuente: Caltrans / FOX LA, AccuWeather · 2 dic 2026</p>
+  </section>
+
+  <!-- 2. VIH -->
+  <section class="scene" id="s2">
+    <div class="kicker"><b>2</b> Zambia y Uganda</div>
+    <svg class="icon" viewBox="0 0 100 100" fill="none" stroke="#e8b04a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M70 12l18 18M79 21L40 60l-12 2 2-12 39-39"/><path d="M52 40l-8-8M44 48l-8-8"/><path d="M28 62L12 88"/>
+    </svg>
+    <h1 class="title">Un escudo<br>contra el VIH,<br>más barato</h1>
+    <p class="lede">Llegaron a África las primeras dosis genéricas de una <strong>inyección que previene el VIH</strong> y se pone solo <strong>dos veces al año</strong>.</p>
+    <div class="stats">
+      <div class="stat"><span class="n">99,9%</span><span class="t">de eficacia<br>en los estudios</span></div>
+      <div class="stat"><span class="n">US$40</span><span class="t">al año por persona,<br>la meta de precio</span></div>
+    </div>
+    <p class="src">Fuente: Fondo Mundial / Reuters, AP · nov–dic 2026</p>
+  </section>
+
+  <!-- 3. Namibia -->
+  <section class="scene" id="s3">
+    <div class="kicker"><b>3</b> Namibia</div>
+    <svg class="icon" viewBox="0 0 100 100" fill="none" stroke="#e8b04a" stroke-width="4" stroke-linecap="round">
+      <path d="M6 50 Q50 10 94 50 Q50 90 6 50Z"/><circle cx="50" cy="50" r="15"/><circle cx="50" cy="50" r="5" fill="#e8b04a"/>
+    </svg>
+    <h1 class="title">Adiós a una<br>enfermedad<br>que deja ciego</h1>
+    <p class="lede">La OMS confirmó que Namibia <strong>eliminó el tracoma</strong>, la principal causa infecciosa de ceguera en el mundo.</p>
+    <div class="stats">
+      <div class="stat"><span class="n">#35</span><span class="t">país del mundo<br>en lograrlo</span></div>
+      <div class="stat"><span class="n">#12</span><span class="t">país de África<br>en lograrlo</span></div>
+    </div>
+    <p class="src">Fuente: Organización Mundial de la Salud · dic 2026</p>
+  </section>
+
+  <!-- 4. Cierre -->
+  <section class="scene center" id="s4">
+    <h1 class="big" style="font-size:130px">El mundo<br>también<br><span style="color:var(--accent)">avanza</span></h1>
+    <p class="lede">¿Cuál te alegró más?<br>Cuéntanos en los comentarios.</p>
+    <span class="pill">Síguenos para más</span>
+    <p class="lede" style="margin-top:50px;font-size:40px">radioconexionweb.com</p>
+  </section>
+
+  <img id="logo" src="logo-horizontal-oscuro.png" alt="">
+</div>
+
+<script>
+// Línea de tiempo (segundos). Ajustada al guion de voz en off.
+const SCENES = [
+  { id: 's0', start: 0,  end: 6  },
+  { id: 's1', start: 6,  end: 19 },
+  { id: 's2', start: 19, end: 33 },
+  { id: 's3', start: 33, end: 46 },
+  { id: 's4', start: 46, end: 52 },
+];
+window.DURATION = 52;
+const FADE = 0.6;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+
+const waves = document.getElementById('waves');
+for (let i = 0; i < 5; i++) waves.appendChild(document.createElement('i'));
+
+const bars = [...document.querySelectorAll('#progress span')];
+
+window.render = function (t) {
+  for (const s of SCENES) {
+    const el = document.getElementById(s.id);
+    const local = t - s.start;
+    const fadeIn = s.start === 0 ? 1 : ease(local / FADE);
+    const fadeOut = s.end >= window.DURATION ? 1 : ease((s.end - t) / FADE);
+    const vis = (t >= s.start - 0.01 && t < s.end + 0.01) ? Math.min(fadeIn, fadeOut) : 0;
+    el.style.opacity = vis;
+    // entrada escalonada de los elementos
+    const parts = el.querySelectorAll('.kicker, h1, .lede, .stat, .pill, .icon, .src');
+    parts.forEach((p, i) => {
+      const k = ease((local - 0.15 - i * 0.22) / 0.7);
+      const base = p.classList.contains('icon') ? 'rotate(' + (Math.sin(t * 1.2) * 4) + 'deg) ' : '';
+      p.style.opacity = k;
+      p.style.transform = base + 'translateY(' + ((1 - k) * 60) + 'px)';
+    });
+    // números que "laten" levemente
+    el.querySelectorAll('.stat .n').forEach((n, i) => {
+      n.style.display = 'inline-block';
+      n.style.transform = 'scale(' + (1 + 0.03 * Math.sin(t * 3 + i)) + ')';
+    });
+  }
+  // progreso de cada noticia
+  [SCENES[1], SCENES[2], SCENES[3]].forEach((s, i) => {
+    bars[i].style.width = (clamp((t - s.start) / (s.end - s.start)) * 100) + '%';
+  });
+  document.getElementById('progress').style.opacity = (t > 5.5 && t < 46.5) ? 1 : 0;
+  // ondas de radio
+  [...waves.children].forEach((w, i) => {
+    const p = ((t * 0.35 + i / 5) % 1);
+    const size = 200 + p * 1900;
+    w.style.width = w.style.height = size + 'px';
+    w.style.opacity = (1 - p) * 0.12;
+  });
+};
+render(0);
+</script>
+</body>
+</html>
