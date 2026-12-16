@@ -121,13 +121,13 @@ h1 { font-family: 'Unica One'; text-transform: uppercase; font-weight: 400; line
 <script>
 // Línea de tiempo (segundos). Ajustada al guion de voz en off.
 const SCENES = [
-  { id: 's0', start: 0,  end: 6  },
-  { id: 's1', start: 6,  end: 19 },
-  { id: 's2', start: 19, end: 33 },
-  { id: 's3', start: 33, end: 46 },
-  { id: 's4', start: 46, end: 52 },
+  { id: 's0', start: 0,    end: 5.7  },
+  { id: 's1', start: 5.7,  end: 17.4 },
+  { id: 's2', start: 17.4, end: 29.5 },
+  { id: 's3', start: 29.5, end: 40.6 },
+  { id: 's4', start: 40.6, end: 49.5 },
 ];
-window.DURATION = 52;
+window.DURATION = 49.5;
 const FADE = 0.6;
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const ease = x => 1 - Math.pow(1 - clamp(x), 3);
@@ -163,7 +163,7 @@ window.render = function (t) {
   [SCENES[1], SCENES[2], SCENES[3]].forEach((s, i) => {
     bars[i].style.width = (clamp((t - s.start) / (s.end - s.start)) * 100) + '%';
   });
-  document.getElementById('progress').style.opacity = (t > 5.5 && t < 46.5) ? 1 : 0;
+  document.getElementById('progress').style.opacity = (t > 5.2 && t < 41.1) ? 1 : 0;
   // ondas de radio
   [...waves.children].forEach((w, i) => {
     const p = ((t * 0.35 + i / 5) % 1);
