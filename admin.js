@@ -305,19 +305,24 @@ $('#revista-list').addEventListener('click', event => {
 });
 
 // ---------- Comentarios reportados ----------
+// Los reportes pueden ser de comentarios de un episodio (episodeId) o de una edición de la revista (edicion).
+const reportedCommentRef = group => group.edicion
+  ? doc(db, 'revistaEdiciones', group.edicion, 'comentarios', group.commentId)
+  : doc(db, 'episodes', group.episodeId, 'comments', group.commentId);
+
 async function loadReports() {
   try {
     const snapshot = await getDocs(collection(db, 'reports'));
     const groups = new Map();
     snapshot.docs.forEach(item => {
       const data = item.data();
-      const group = groups.get(data.commentId) || { commentId: data.commentId, episodeId: data.episodeId, reportIds: [], last: 0 };
+      const group = groups.get(data.commentId) || { commentId: data.commentId, episodeId: data.episodeId, edicion: data.edicion, reportIds: [], last: 0 };
       group.reportIds.push(item.id);
       group.last = Math.max(group.last, data.createdAt?.seconds || 0);
       groups.set(data.commentId, group);
     });
     state.reports = await Promise.all([...groups.values()].map(async group => {
-      const comment = await getDoc(doc(db, 'episodes', group.episodeId, 'comments', group.commentId)).catch(() => null);
+      const comment = await getDoc(reportedCommentRef(group)).catch(() => null);
       return { ...group, comment: comment?.exists() ? comment.data() : null };
     }));
     state.reports.sort((a, b) => b.reportIds.length - a.reportIds.length || b.last - a.last);
@@ -334,10 +339,11 @@ function renderReports() {
   $('#report-list').innerHTML = state.reports.length ? state.reports.map(group => {
     const episode = state.episodes.find(item => item.id === group.episodeId);
     const times = group.reportIds.length === 1 ? '1 reporte' : `${group.reportIds.length} reportes`;
+    const where = group.edicion ? `la revista del ${formatDate(group.edicion)}` : (episode?.title || 'episodio eliminado');
     return `
       <li class="admin-row">
         <div class="admin-row__info">
-          <span class="muted small">${escapeHtml(times)} · en "${escapeHtml(episode?.title || 'episodio eliminado')}"</span>
+          <span class="muted small">${escapeHtml(times)} · en "${escapeHtml(where)}"</span>
           ${group.comment
             ? `<span><strong>${escapeHtml(group.comment.name)}:</strong> ${escapeHtml(group.comment.text)}</span>`
             : '<span class="muted">El comentario ya fue borrado.</span>'}
@@ -357,7 +363,7 @@ async function resolveReport(commentId, removeComment, button) {
   button.disabled = true;
   try {
     const batch = writeBatch(db);
-    if (removeComment) batch.delete(doc(db, 'episodes', group.episodeId, 'comments', commentId));
+    if (removeComment) batch.delete(reportedCommentRef(group));
     group.reportIds.forEach(id => batch.delete(doc(db, 'reports', id)));
     await batch.commit();
     state.reports = state.reports.filter(item => item.commentId !== commentId);

@@ -174,6 +174,7 @@
                     <div class="revista__acciones">
                         <a class="btn btn-ghost btn-sm" id="revista-descargar" href="#" download hidden>Descargar PDF</a>
                         <button type="button" class="btn btn-ghost btn-sm" id="revista-pantalla" hidden>Pantalla completa</button>
+                        <button type="button" class="btn btn-primary btn-sm" id="revista-compartir-btn" hidden>Compartir</button>
                     </div>
                 </div>
 
@@ -196,9 +197,43 @@
                 </div>
                 <p class="revista__ayuda muted small">Desliza o arrastra la esquina de la hoja para pasar de página. En el computador también puedes usar las flechas del teclado.</p>
 
+                <div class="revista__compartir" id="revista-compartir" tabindex="-1" hidden>
+                    <p class="revista__compartir-titulo">Comparte esta edición</p>
+                    <ul class="revista__redes">
+                        <li><a class="revista__red" id="compartir-whatsapp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+                        <li><a class="revista__red" id="compartir-facebook" href="#" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+                        <li><a class="revista__red" id="compartir-x" href="#" target="_blank" rel="noopener noreferrer">X</a></li>
+                        <li><a class="revista__red" id="compartir-telegram" href="#" target="_blank" rel="noopener noreferrer">Telegram</a></li>
+                        <li><a class="revista__red" id="compartir-linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                        <li><a class="revista__red" id="compartir-correo" href="#">Correo</a></li>
+                        <li><button type="button" class="revista__red" id="compartir-copiar">Copiar enlace</button></li>
+                        <li><button type="button" class="revista__red" id="compartir-mas" hidden>Más opciones…</button></li>
+                    </ul>
+                    <p class="revista__compartir-aviso muted small" id="compartir-aviso" role="status" aria-live="polite"></p>
+                </div>
+
                 <div class="revista__sumario" id="revista-sumario" hidden>
                     <h3>En esta edición</h3>
                     <ol id="revista-lista"></ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--tight revista-opiniones" aria-labelledby="opiniones-titulo" id="opiniones" hidden>
+            <div class="wrap revista-opiniones__wrap">
+                <div class="section-head">
+                    <p class="eyebrow">Tu opinión</p>
+                    <h2 id="opiniones-titulo">¿Qué te pareció esta edición?</h2>
+                </div>
+
+                <div class="revista-reacciones" id="revista-reacciones" role="group" aria-label="Reacciones a esta edición"></div>
+                <p class="muted small" id="reacciones-aviso" role="status" aria-live="polite"></p>
+
+                <div class="revista-comentarios">
+                    <h3 class="revista-comentarios__titulo">Comentarios <span class="muted" id="comentarios-cantidad"></span></h3>
+                    <div id="comentarios-cuerpo">
+                        <p class="muted small">Cargando comentarios…</p>
+                    </div>
                 </div>
             </div>
         </section>

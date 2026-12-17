@@ -135,17 +135,29 @@ service cloud.firestore {
     }
 
     // Reportes de comentarios: un reporte por persona y comentario ("<comentario>_<uid>").
+    // Sirven para los comentarios de episodios (episodeId) y de la revista (edicion).
     // Solo la administración los lee y los resuelve.
+    function reportedEpisodeComment(d) {
+      return d.keys().hasOnly(['reporterUid', 'episodeId', 'commentId', 'createdAt'])
+        && d.episodeId is string && d.commentId is string
+        && exists(/databases/$(database)/documents/episodes/$(d.episodeId)/comments/$(d.commentId))
+        && get(/databases/$(database)/documents/episodes/$(d.episodeId)/comments/$(d.commentId)).data.uid != request.auth.uid;
+    }
+
+    function reportedRevistaComment(d) {
+      return d.keys().hasOnly(['reporterUid', 'edicion', 'commentId', 'createdAt'])
+        && d.edicion is string && d.commentId is string
+        && exists(/databases/$(database)/documents/revistaEdiciones/$(d.edicion)/comentarios/$(d.commentId))
+        && get(/databases/$(database)/documents/revistaEdiciones/$(d.edicion)/comentarios/$(d.commentId)).data.uid != request.auth.uid;
+    }
+
     match /reports/{reportId} {
       allow read, delete: if isAdmin();
       allow create: if isApproved()
         && reportId == request.resource.data.commentId + '_' + request.auth.uid
-        && request.resource.data.keys().hasOnly(['reporterUid', 'episodeId', 'commentId', 'createdAt'])
         && request.resource.data.reporterUid == request.auth.uid
-        && request.resource.data.episodeId is string && request.resource.data.commentId is string
-        && exists(/databases/$(database)/documents/episodes/$(request.resource.data.episodeId)/comments/$(request.resource.data.commentId))
-        && get(/databases/$(database)/documents/episodes/$(request.resource.data.episodeId)/comments/$(request.resource.data.commentId)).data.uid != request.auth.uid
-        && request.resource.data.createdAt == request.time;
+        && request.resource.data.createdAt == request.time
+        && (reportedEpisodeComment(request.resource.data) || reportedRevistaComment(request.resource.data));
     }
 
     // Postulaciones para participar en la radio (formulario público de /participa).
@@ -194,6 +206,46 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['notifiedAt', 'sent'])
         && request.resource.data.notifiedAt is timestamp
         && request.resource.data.sent is int;
+    }
+
+    // Reacciones y comentarios de cada edición de la revista (página /revista).
+    // Las reacciones a la edición son listas de uid: cualquiera ve cuántas hay (sin nombres) y cada miembro
+    // aprobado solo agrega o quita su propio uid. El documento se crea con la primera reacción.
+    function revistaReactions() { return ['hearts', 'smiles', 'ideas', 'claps']; }
+
+    function onlyMine(field) {
+      let after = request.resource.data.get(field, []);
+      return after is list && after.size() <= 1 && after.toSet().difference([request.auth.uid].toSet()).size() == 0;
+    }
+
+    match /revistaEdiciones/{fecha} {
+      allow read: if true;
+      allow create: if isApproved()
+        && fecha.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.keys().hasOnly(revistaReactions())
+        && onlyMine('hearts') && onlyMine('smiles') && onlyMine('ideas') && onlyMine('claps');
+      allow update: if isApproved()
+        && request.resource.data.keys().hasOnly(revistaReactions())
+        && onlyOwnToggle('hearts') && onlyOwnToggle('smiles') && onlyOwnToggle('ideas') && onlyOwnToggle('claps');
+      allow delete: if isAdmin();
+
+      // Comentarios de la edición: como los de los episodios, solo los ven y escriben los miembros aprobados.
+      match /comentarios/{commentId} {
+        allow read: if isAdmin() || isApproved();
+        allow create: if isApproved()
+          && fecha.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+          && request.resource.data.keys().hasOnly(['uid', 'name', 'photoURL', 'text', 'createdAt'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.name == myProfile().name
+          && request.resource.data.photoURL == myProfile().photoURL
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 500
+          && request.resource.data.createdAt == request.time;
+        allow update: if isApproved()
+          && onlyChanges(['hearts', 'claps'])
+          && onlyOwnToggle('hearts') && onlyOwnToggle('claps');
+        allow delete: if isAdmin() || (isApproved() && resource.data.uid == request.auth.uid);
+      }
     }
 
     // Todo lo demás queda cerrado.

@@ -25,6 +25,62 @@ const el = {
   archivoLista: $('revista-archivo')
 };
 
+const SITIO = 'https://www.radioconexionweb.com';
+
+// Opciones para compartir: enlaces a cada red, copiar el enlace y el menú del teléfono (Web Share) si existe.
+function prepararCompartir(edicion) {
+  const url = `${SITIO}/revista?edicion=${edicion.fecha}`;
+  const texto = `Conexión Positiva N.º ${edicion.numero}: ${edicion.titular}. Cinco buenas noticias de Radio Conexión.`;
+  const u = encodeURIComponent(url);
+  const t = encodeURIComponent(texto);
+  const enlaces = {
+    'compartir-whatsapp': `https://wa.me/?text=${encodeURIComponent(`${texto} ${url}`)}`,
+    'compartir-facebook': `https://www.facebook.com/sharer/sharer.php?u=${u}`,
+    'compartir-x': `https://x.com/intent/post?text=${t}&url=${u}`,
+    'compartir-telegram': `https://t.me/share/url?url=${u}&text=${t}`,
+    'compartir-linkedin': `https://www.linkedin.com/sharing/share-offsite/?url=${u}`,
+    'compartir-correo': `mailto:?subject=${encodeURIComponent(`Conexión Positiva: ${edicion.titular}`)}&body=${encodeURIComponent(`${texto}\n\nLéela aquí: ${url}`)}`
+  };
+  Object.entries(enlaces).forEach(([id, href]) => { $(id).href = href; });
+
+  const caja = $('revista-compartir');
+  const aviso = $('compartir-aviso');
+  const avisar = mensaje => {
+    aviso.textContent = mensaje;
+    clearTimeout(avisar.espera);
+    avisar.espera = setTimeout(() => { aviso.textContent = ''; }, 4000);
+  };
+
+  $('compartir-copiar').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      avisar('¡Enlace copiado! Ya puedes pegarlo donde quieras.');
+    } catch {
+      window.prompt('Copia este enlace:', url);
+    }
+  });
+
+  const datos = { title: `Conexión Positiva · ${edicion.titular}`, text: texto, url };
+  const puedeCompartir = typeof navigator.share === 'function' && (!navigator.canShare || navigator.canShare(datos));
+  const compartirNativo = () => navigator.share(datos).catch(error => {
+    if (error?.name !== 'AbortError') avisar('No se pudo abrir el menú para compartir. Usa una de las opciones de arriba.');
+  });
+  if (puedeCompartir) {
+    $('compartir-mas').hidden = false;
+    $('compartir-mas').addEventListener('click', compartirNativo);
+  }
+
+  // El botón de arriba abre el menú del teléfono; en el computador lleva a las opciones.
+  const boton = $('revista-compartir-btn');
+  boton.hidden = false;
+  boton.addEventListener('click', () => {
+    if (puedeCompartir && matchMedia('(pointer: coarse)').matches) return compartirNativo();
+    caja.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    caja.focus({ preventScroll: true });
+  });
+  caja.hidden = false;
+}
+
 const fechaLarga = iso => {
   const [y, m, d] = iso.split('-').map(Number);
   return new Intl.DateTimeFormat('es-CL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
@@ -156,6 +212,11 @@ async function iniciar() {
   el.descargar.setAttribute('download', `conexion-positiva-${edicion.fecha}.pdf`);
   el.descargar.hidden = false;
   pintarArchivo(ediciones, edicion);
+  prepararCompartir(edicion);
+  // Reacciones y comentarios (Firebase) se cargan aparte, sin esperar a que se dibuje la revista.
+  import('./revista-comunidad.js')
+    .then(modulo => modulo.iniciarOpiniones(edicion))
+    .catch(error => console.error('No se pudieron cargar las reacciones y comentarios', error));
 
   if (!window.St?.PageFlip) {
     mostrarError('Tu navegador no puede mostrar la revista con efecto de hoja, pero puedes leerla en PDF.', edicion.pdf);
