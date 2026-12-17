@@ -184,6 +184,10 @@ function pintarArchivo(ediciones, actual) {
   el.archivo.hidden = false;
 }
 
+// Firebase (reacciones y comentarios) empieza a descargarse de inmediato, en paralelo con la revista.
+const moduloOpiniones = import('./revista-comunidad.js');
+moduloOpiniones.catch(() => {}); // el error se informa más abajo, al usarlo
+
 async function iniciar() {
   let ediciones;
   try {
@@ -214,7 +218,7 @@ async function iniciar() {
   pintarArchivo(ediciones, edicion);
   prepararCompartir(edicion);
   // Reacciones y comentarios (Firebase) se cargan aparte, sin esperar a que se dibuje la revista.
-  import('./revista-comunidad.js')
+  moduloOpiniones
     .then(modulo => modulo.iniciarOpiniones(edicion))
     .catch(error => console.error('No se pudieron cargar las reacciones y comentarios', error));
 
