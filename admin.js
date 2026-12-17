@@ -4,7 +4,7 @@ import {
 } from './community-core.js';
 
 const $ = selector => document.querySelector(selector);
-const state = { members: [], episodes: [], requests: [], reports: [], participations: [], commentCounts: {} };
+const state = { members: [], episodes: [], requests: [], reports: [], participations: [], commentCounts: {}, revista: [] };
 
 function show(name) {
   ['loading', 'out', 'denied', 'app'].forEach(view => { $(`#view-${view}`).hidden = view !== name; });
@@ -82,6 +82,7 @@ async function loadAll() {
   renderRequests();
   syncPublicStats();
   loadReports();
+  loadRevista();
   loadParticipations();
   loadStats();
 }
@@ -229,6 +230,79 @@ async function syncPublicStats() {
     console.warn('No se pudieron actualizar las cifras públicas:', error);
   }
 }
+
+// ---------- Revista Conexión Positiva ----------
+async function loadRevista() {
+  const list = $('#revista-list');
+  try {
+    const result = await fetch('revista/ediciones/index.json', { cache: 'no-cache' });
+    if (!result.ok) throw new Error(result.status);
+    const ediciones = (await result.json()).ediciones.slice(0, 7);
+    state.revista = await Promise.all(ediciones.map(async ed => {
+      const aviso = await getDoc(doc(db, 'revista', ed.fecha)).catch(() => null);
+      return { ...ed, aviso: aviso?.exists() ? aviso.data() : null };
+    }));
+    renderRevista();
+  } catch (error) {
+    console.error(error);
+    list.innerHTML = '<li class="muted">No se pudieron cargar las ediciones de la revista.</li>';
+  }
+}
+
+function renderRevista() {
+  const pendientes = state.revista.filter(ed => !ed.aviso || ed.aviso.sent === 0);
+  // Solo cuenta como pendiente la última edición: las anteriores ya no son noticia.
+  const ultimaPendiente = pendientes[0] === state.revista[0] ? 1 : 0;
+  $('#revista-count').textContent = ultimaPendiente;
+  $('#revista-block').classList.toggle('admin-block--alert', ultimaPendiente > 0);
+  $('#revista-list').innerHTML = state.revista.length
+    ? state.revista.map(ed => {
+      const enviados = ed.aviso?.sent;
+      const estado = !ed.aviso ? 'Sin aviso por correo'
+        : enviados === -1 ? 'Enviando el aviso…'
+        : enviados === 0 ? 'El aviso no llegó a nadie' : `Aviso enviado a ${enviados} ${enviados === 1 ? 'miembro' : 'miembros'} ✓`;
+      const boton = !ed.aviso || enviados === 0
+        ? `<button type="button" class="btn btn-${ed === state.revista[0] ? 'primary' : 'ghost'} btn-sm" data-revista-notify="${escapeHtml(ed.fecha)}">${enviados === 0 ? 'Reintentar aviso' : 'Avisar a la comunidad'}</button>`
+        : '';
+      return `<li class="admin-row">
+        <div class="admin-row__info">
+          <strong>N.º ${escapeHtml(String(ed.numero))} · ${escapeHtml(ed.titular)}</strong>
+          <span class="muted small">${escapeHtml(formatDate(ed.fecha))} · ${estado} · <a class="text-link" href="revista.html?edicion=${encodeURIComponent(ed.fecha)}" target="_blank" rel="noopener">Ver ↗</a></span>
+        </div>
+        <div class="admin-row__actions">${boton}</div>
+      </li>`;
+    }).join('')
+    : '<li class="muted">Todavía no hay ediciones publicadas.</li>';
+}
+
+async function notifyRevista(fecha, button) {
+  const ed = state.revista.find(item => item.fecha === fecha);
+  if (!confirm(`¿Enviar el aviso de la edición N.º ${ed.numero} a los miembros de la comunidad?`)) return;
+  button.disabled = true;
+  const message = $('#admin-message');
+  try {
+    const token = await auth.currentUser.getIdToken();
+    const result = await fetch('/api/nueva-revista', {
+      method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ fecha })
+    });
+    const data = await result.json().catch(() => ({}));
+    if (!result.ok && result.status !== 409) throw new Error(data.error || 'No se pudo enviar el aviso.');
+    ed.aviso = { sent: data.sent || 0 };
+    renderRevista();
+    setMessage(message, result.status === 409 ? 'Esa edición ya se había avisado.'
+      : data.sent ? `Avisamos de la revista a ${data.sent} ${data.sent === 1 ? 'miembro' : 'miembros'}.`
+      : data.total === 0 ? 'No hay miembros con el aviso de la revista activado.' : 'No se pudo enviar el aviso. Revisa la configuración de Resend.', data.sent || result.status === 409 ? 'ok' : 'error');
+  } catch (error) {
+    console.error(error);
+    setMessage(message, error.message);
+    button.disabled = false;
+  }
+}
+
+$('#revista-list').addEventListener('click', event => {
+  const button = event.target.closest('[data-revista-notify]');
+  if (button) notifyRevista(button.dataset.revistaNotify, button);
+});
 
 // ---------- Comentarios reportados ----------
 async function loadReports() {

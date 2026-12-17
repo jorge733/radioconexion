@@ -159,6 +159,9 @@ async function loadEmailPreference() {
     state.contact = contact.exists() ? contact.data() : { email: state.user.email };
     box.checked = state.contact.episodeEmails !== false;
     box.disabled = false;
+    const revista = $('#profile-revista-emails');
+    revista.checked = state.contact.revistaEmails !== false;
+    revista.disabled = false;
   } catch (error) {
     console.error(error);
   }
@@ -184,8 +187,9 @@ async function handleProfile(event) {
     await updateDoc(doc(db, 'members', state.user.uid), changes);
     if (state.contact) {
       const episodeEmails = $('#profile-episode-emails').checked;
-      await setDoc(doc(db, 'members', state.user.uid, 'private', 'contact'), { email: state.user.email, episodeEmails });
-      state.contact.episodeEmails = episodeEmails;
+      const revistaEmails = $('#profile-revista-emails').checked;
+      await setDoc(doc(db, 'members', state.user.uid, 'private', 'contact'), { email: state.user.email, episodeEmails, revistaEmails });
+      Object.assign(state.contact, { episodeEmails, revistaEmails });
     }
     Object.assign(state.member, changes);
     const own = state.members.find(item => item.id === state.user.uid);

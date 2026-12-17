@@ -65,6 +65,18 @@ async function stampDoc(path, field, idToken) {
   return result.ok;
 }
 
+// Escribe un documento. Con onlyIfNew, falla si ya existe (sirve de candado para no repetir envíos).
+async function writeDoc(path, fields, idToken, { onlyIfNew = false } = {}) {
+  const toValue = value => value instanceof Date ? { timestampValue: value.toISOString() }
+    : Number.isInteger(value) ? { integerValue: String(value) } : { stringValue: String(value) };
+  const mask = Object.keys(fields).map(field => `updateMask.fieldPaths=${encodeURIComponent(field)}`).join('&');
+  const result = await fetch(`${firestoreBase()}/${path}?${mask}${onlyIfNew ? '&currentDocument.exists=false' : ''}`, {
+    method: 'PATCH', headers: { Authorization: `Bearer ${idToken}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields: Object.fromEntries(Object.entries(fields).map(([key, value]) => [key, toValue(value)])) })
+  });
+  return result.ok;
+}
+
 // Envía varios correos individuales (cada persona solo ve su propia dirección).
 async function sendEmails(messages) {
   if (!process.env.RESEND_API_KEY) {
@@ -124,4 +136,4 @@ function onlyPost(request, response) {
   return false;
 }
 
-module.exports = { ADMIN_EMAIL, SITE_URL, firestoreBase, escapeHtml, bearer, verifiedUser, isAdmin, readDoc, isRecent, sendEmail, sendEmails, approvedMemberIds, stampDoc, emailLayout, button, onlyPost };
+module.exports = { ADMIN_EMAIL, SITE_URL, firestoreBase, escapeHtml, bearer, verifiedUser, isAdmin, readDoc, isRecent, sendEmail, sendEmails, approvedMemberIds, stampDoc, writeDoc, emailLayout, button, onlyPost };
