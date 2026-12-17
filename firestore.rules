@@ -229,9 +229,9 @@ service cloud.firestore {
         && onlyOwnToggle('hearts') && onlyOwnToggle('smiles') && onlyOwnToggle('ideas') && onlyOwnToggle('claps');
       allow delete: if isAdmin();
 
-      // Comentarios de la edición: como los de los episodios, solo los ven y escriben los miembros aprobados.
+      // Comentarios de la edición: cualquiera los lee; solo los miembros aprobados escriben, reaccionan y borran los suyos.
       match /comentarios/{commentId} {
-        allow read: if isAdmin() || isApproved();
+        allow read: if true;
         allow create: if isApproved()
           && fecha.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
           && request.resource.data.keys().hasOnly(['uid', 'name', 'photoURL', 'text', 'createdAt'])

@@ -1,6 +1,6 @@
 // Reacciones y comentarios de cada edición de la revista.
-// Las reacciones a la edición se cuentan a la vista de todos (sin nombres); reaccionar y comentar es para
-// miembros aprobados de la comunidad, igual que en los episodios. Los comentarios solo los ven los miembros.
+// Cualquiera lee los comentarios y ve el total de reacciones (sin nombres); reaccionar, comentar y reportar
+// es solo para miembros aprobados de la comunidad, igual que en los episodios.
 import {
   db, watchUser, signIn, isAdminUser, escapeHtml, avatarHtml, friendlyError,
   doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, collection, query, orderBy,
@@ -18,7 +18,7 @@ const REACCIONES_EDICION = [
 const REACCIONES_COMENTARIO = [['hearts', '❤️', 'Me encanta'], ['claps', '👏', 'Aplausos']];
 
 const $ = id => document.getElementById(id);
-const estado = { fecha: null, user: null, member: null, edicion: {}, comentarios: [], reportados: new Set() };
+const estado = { fecha: null, user: null, member: null, edicion: {}, comentarios: [], comentariosCargados: false, reportados: new Set() };
 
 const aprobado = () => Boolean(estado.user && (estado.member?.status === 'approved' || isAdminUser(estado.user)));
 
@@ -89,37 +89,41 @@ async function reaccionar(boton) {
 // ---------- Comentarios ----------
 function pintarCantidad() {
   const n = estado.comentarios.length;
-  $('comentarios-cantidad').textContent = aprobado() && n ? `(${n})` : '';
+  $('comentarios-cantidad').textContent = n ? `(${n})` : '';
 }
 
-function pintarInvitacion() {
-  const cuerpo = $('comentarios-cuerpo');
+// Lo que ve quien todavía no puede comentar: la invitación a entrar o a unirse a la comunidad.
+function invitacionHtml() {
   if (!estado.user) {
-    cuerpo.innerHTML = `
+    return `
       <div class="revista-comentarios__invitacion">
-        <p>Los comentarios y las reacciones son para los miembros de la comunidad de Radio Conexión. Entra con tu cuenta para leer lo que opinan los demás y dejar el tuyo.</p>
+        <p>Para comentar y reaccionar tienes que ser miembro de la comunidad de Radio Conexión. Es gratis.</p>
         <div class="revista-comentarios__botones">
           <button type="button" class="btn btn-primary btn-sm" id="opiniones-entrar">Entrar con Google</button>
           <a class="btn btn-ghost btn-sm" href="comunidad.html">Unirme a la comunidad</a>
         </div>
         <p class="alert" role="alert" id="opiniones-error"></p>
       </div>`;
-    return;
   }
-  const pendiente = estado.member?.status === 'pending';
-  cuerpo.innerHTML = `
+  const status = estado.member?.status;
+  if (isAdminUser(estado.user) && status !== 'approved') {
+    return '<p class="muted small">Para comentar con tu nombre necesitas un perfil aprobado en la comunidad.</p>';
+  }
+  return `
     <div class="revista-comentarios__invitacion">
-      <p>${pendiente
+      <p>${status === 'pending'
         ? 'Tu solicitud para unirte a la comunidad está en revisión. Cuando la aprueben podrás comentar y reaccionar.'
-        : estado.member?.status === 'rejected'
-          ? 'Tu cuenta no tiene acceso a los comentarios de la comunidad.'
+        : status === 'rejected'
+          ? 'Tu cuenta no puede comentar en la comunidad.'
           : 'Para comentar y reaccionar, primero solicita tu ingreso a la comunidad. Es gratis.'}</p>
-      ${pendiente || estado.member?.status === 'rejected' ? '' : '<div class="revista-comentarios__botones"><a class="btn btn-primary btn-sm" href="comunidad.html">Solicitar ingreso</a></div>'}
+      ${status === 'pending' || status === 'rejected' ? '' : '<div class="revista-comentarios__botones"><a class="btn btn-primary btn-sm" href="comunidad.html">Solicitar ingreso</a></div>'}
     </div>`;
 }
 
+// Los comentarios los lee cualquiera; reaccionar, reportar y comentar es solo para miembros aprobados.
 function pintarComentarios() {
-  const uid = estado.user.uid;
+  const uid = estado.user?.uid;
+  const miembro = estado.member?.status === 'approved';
   const admin = isAdminUser(estado.user);
   pintarCantidad();
   $('comentarios-cuerpo').innerHTML = `
@@ -133,10 +137,13 @@ function pintarComentarios() {
             <div class="comment__actions">
               ${REACCIONES_COMENTARIO.map(([campo, emoji, nombre]) => {
                 const lista = c[campo] || [];
+                if (!miembro) {
+                  return lista.length ? `<span class="reaction reaction--solo-lectura" aria-label="${nombre}: ${lista.length}">${emoji} <span aria-hidden="true">${lista.length}</span></span>` : '';
+                }
                 return `<button type="button" class="reaction" data-reaccion-comentario="${campo}" data-comentario="${escapeHtml(c.id)}" aria-pressed="${lista.includes(uid)}" aria-label="${nombre}${lista.length ? `: ${lista.length}` : ''}">${emoji}${lista.length ? ` <span>${lista.length}</span>` : ''}</button>`;
               }).join('')}
-              ${c.uid === uid || admin ? `<button type="button" class="link-btn small" data-borrar="${escapeHtml(c.id)}">Borrar</button>` : ''}
-              ${c.uid !== uid
+              ${uid && (c.uid === uid || admin) ? `<button type="button" class="link-btn small" data-borrar="${escapeHtml(c.id)}">Borrar</button>` : ''}
+              ${miembro && c.uid !== uid
                 ? (estado.reportados.has(c.id)
                   ? '<span class="muted small">Reportado. Gracias, lo revisaremos.</span>'
                   : `<button type="button" class="link-btn small link-btn--quiet" data-reportar="${escapeHtml(c.id)}">Reportar</button>`)
@@ -145,20 +152,21 @@ function pintarComentarios() {
           </div>
         </li>`).join('') : '<li class="muted small">Aún no hay comentarios. ¡Sé la primera persona en comentar esta edición!</li>'}
     </ul>
-    ${estado.member?.status === 'approved' ? `
+    ${miembro ? `
     <form class="comment-form" id="comentario-form" novalidate>
       <label class="sr-only" for="comentario-texto">Escribe un comentario sobre esta edición</label>
       <textarea id="comentario-texto" name="text" maxlength="500" rows="2" placeholder="¿Qué noticia te gustó más? Escribe un comentario…" required></textarea>
       <button type="submit" class="btn btn-primary btn-sm">Comentar</button>
     </form>
-    <p class="alert" role="alert" id="comentario-error"></p>` : '<p class="muted small">Para comentar con tu nombre necesitas un perfil aprobado en la comunidad.</p>'}`;
+    <p class="muted small">Tu comentario se publica con tu nombre y tu foto, y lo puede leer cualquier visitante de la revista.</p>
+    <p class="alert" role="alert" id="comentario-error"></p>` : invitacionHtml()}`;
 }
 
 async function cargarComentarios() {
-  $('comentarios-cuerpo').innerHTML = '<p class="muted small">Cargando comentarios…</p>';
   try {
     const snap = await getDocs(query(collection(db, 'revistaEdiciones', estado.fecha, 'comentarios'), orderBy('createdAt', 'asc')));
     estado.comentarios = snap.docs.map(item => ({ id: item.id, ...item.data() }));
+    estado.comentariosCargados = true;
     pintarComentarios();
   } catch (error) {
     console.error(error);
@@ -245,7 +253,6 @@ async function borrar(boton) {
 async function alCambiarSesion(user) {
   estado.user = user;
   estado.member = null;
-  estado.comentarios = [];
   if (user) {
     try {
       const snap = await getDoc(doc(db, 'members', user.uid));
@@ -256,9 +263,8 @@ async function alCambiarSesion(user) {
   }
   pintarReacciones();
   avisoReacciones('');
-  pintarCantidad();
-  if (aprobado()) await cargarComentarios();
-  else pintarInvitacion();
+  // Los comentarios se leen una sola vez; al entrar o salir solo cambian los botones disponibles.
+  if (estado.comentariosCargados) pintarComentarios();
 }
 
 export function iniciarOpiniones(edicion) {
@@ -266,6 +272,7 @@ export function iniciarOpiniones(edicion) {
   $('opiniones').hidden = false;
   pintarReacciones();
   cargarReacciones();
+  cargarComentarios();
 
   $('revista-reacciones').addEventListener('click', event => {
     const boton = event.target.closest('[data-reaccion]');

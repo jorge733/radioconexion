@@ -57,7 +57,7 @@ compartido como **"Cualquier persona con el enlace"** para que se pueda reproduc
   aire, el panel los mueve a un documento nuevo con estado `hecho` y la casilla queda libre.
 - `reports/{comentario}_{uid}`: `reporterUid`, `episodeId` (o `edicion` si es un comentario de la revista), `commentId`, `createdAt` (un reporte por persona).
 - `revistaEdiciones/{fecha}`: `hearts`, `smiles`, `ideas`, `claps` (listas de uid; lectura pública, solo totales en pantalla).
-- `revistaEdiciones/{fecha}/comentarios/{id}`: `uid`, `name`, `photoURL`, `text`, `createdAt`, `hearts`, `claps` (solo miembros aprobados).
+- `revistaEdiciones/{fecha}/comentarios/{id}`: `uid`, `name`, `photoURL`, `text`, `createdAt`, `hearts`, `claps` (lectura pública; solo los miembros aprobados escriben).
 - `participations/{id}`: `name`, `email`, `phone`, `place`, `type` (`historia` | `entrevista` | `talento` | `tema` |
   `seccion` | `otro`), `idea`, `format` (`distancia` | `estudio` | `cualquiera`), `links`, `consent`,
   `status` (`nuevo` | `aceptada` | `rechazada`), `createdAt`, `reviewedAt`, `notifiedAt`. Creación pública validada por las reglas; solo la administración lee.
@@ -119,8 +119,8 @@ Para publicar una edición nueva:
 - **Reacciones** (❤️ Me encantó, 😊 Me alegró el día, 💡 Me inspiró, 👏 Aplausos): cualquiera ve los totales; solo los
   miembros aprobados reaccionan. Se guardan en `revistaEdiciones/{fecha}` (`hearts`, `smiles`, `ideas`, `claps`:
   listas de uid). `revista-comunidad.js` carga Firebase aparte, sin frenar el dibujo de la revista.
-- **Comentarios**: como en los episodios, solo los leen y escriben los miembros aprobados (a los demás se les invita a
-  entrar o unirse). Se guardan en `revistaEdiciones/{fecha}/comentarios/{id}` con `uid`, `name`, `photoURL`, `text`,
+- **Comentarios**: cualquiera los lee (con el nombre y la foto de quien comenta); solo los miembros aprobados comentan,
+  reaccionan con ❤️/👏 y reportan. A los demás se les invita a entrar o unirse a la comunidad. Se guardan en `revistaEdiciones/{fecha}/comentarios/{id}` con `uid`, `name`, `photoURL`, `text`,
   `createdAt`, `hearts`, `claps`. Se pueden reportar: el reporte lleva `edicion` en vez de `episodeId` y aparece en
   `/admin`, sección de comentarios reportados, donde se borra o se mantiene.
 
