@@ -49,7 +49,7 @@ function pintarReacciones() {
 
 async function cargarReacciones() {
   try {
-    const snap = await getDoc(doc(db, 'revistaEdiciones', estado.fecha));
+    const snap = await conPlazo(getDoc(doc(db, 'revistaEdiciones', estado.fecha)));
     estado.edicion = snap.exists() ? snap.data() : {};
   } catch (error) {
     console.error(error);
@@ -162,15 +162,32 @@ function pintarComentarios() {
     <p class="alert" role="alert" id="comentario-error"></p>` : invitacionHtml()}`;
 }
 
+// Si la conexión con Firebase no responde, no dejamos la sección "cargando" para siempre.
+const ESPERA_MAXIMA = 15000;
+const conPlazo = promesa => Promise.race([
+  promesa,
+  new Promise((_, rechazar) => setTimeout(() => rechazar(Object.assign(new Error('Tiempo de espera agotado'), { code: 'tiempo-agotado' })), ESPERA_MAXIMA))
+]);
+
 async function cargarComentarios() {
+  const cuerpo = $('comentarios-cuerpo');
+  cuerpo.innerHTML = '<p class="muted small">Cargando comentarios…</p>';
   try {
-    const snap = await getDocs(query(collection(db, 'revistaEdiciones', estado.fecha, 'comentarios'), orderBy('createdAt', 'asc')));
+    const snap = await conPlazo(getDocs(query(collection(db, 'revistaEdiciones', estado.fecha, 'comentarios'), orderBy('createdAt', 'asc'))));
     estado.comentarios = snap.docs.map(item => ({ id: item.id, ...item.data() }));
     estado.comentariosCargados = true;
     pintarComentarios();
   } catch (error) {
-    console.error(error);
-    $('comentarios-cuerpo').innerHTML = `<p class="alert">${escapeHtml(friendlyError(error))}</p>`;
+    console.error('No se pudieron cargar los comentarios', error);
+    const texto = error?.code === 'tiempo-agotado'
+      ? 'Los comentarios están tardando más de lo normal en cargar.'
+      : friendlyError(error);
+    cuerpo.innerHTML = `
+      <div class="revista-comentarios__invitacion">
+        <p>${escapeHtml(texto)}</p>
+        <div class="revista-comentarios__botones"><button type="button" class="btn btn-ghost btn-sm" id="comentarios-reintentar">Reintentar</button></div>
+        <p class="muted small">Código: ${escapeHtml(error?.code || error?.name || 'desconocido')}</p>
+      </div>`;
   }
 }
 
@@ -281,6 +298,10 @@ export function iniciarOpiniones(edicion) {
 
   const cuerpo = $('comentarios-cuerpo');
   cuerpo.addEventListener('click', async event => {
+    if (event.target.closest('#comentarios-reintentar')) {
+      cargarReacciones();
+      return cargarComentarios();
+    }
     if (event.target.closest('#opiniones-entrar')) {
       try {
         await signIn();
