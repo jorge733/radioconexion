@@ -1,0 +1,19 @@
+{
+  "actualizado": "2026-12-17T12:16:22.513Z",
+  "ediciones": [
+    {
+      "fecha": "2026-12-17",
+      "numero": 1,
+      "titular": "Un cielo que sana y un mundo que se cuida",
+      "noticias": [
+        "Se cerró el agujero de ozono sobre la Antártica",
+        "Sala Cuna Universal: lista para ser ley",
+        "Namibia vence al tracoma, la principal causa infecciosa de ceguera",
+        "Abre el paso de fauna más grande del mundo",
+        "Chile central, entre los tesoros de biodiversidad del planeta"
+      ],
+      "pdf": "revista/pdf/2026-12-17.pdf",
+      "portada": "revista/portadas/2026-12-17.jpg"
+    }
+  ]
+}

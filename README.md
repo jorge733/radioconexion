@@ -12,6 +12,7 @@ Sitio web de Radio Conexión: una comunidad privada de oyentes, más las página
 | `historia.html` | Historia de la radio, carta del fundador y museo de logos. |
 | `tiempo.html` + `weather.js` | Pronóstico de la Dirección Meteorológica de Chile. |
 | `participa.html` + `participa.js` | Formulario público "Participa en la radio": cualquiera (sin cuenta) postula para salir en un episodio. |
+| `revista.html` + `revista.js` | Revista diaria **Conexión Positiva**: 5 buenas noticias por día, en PDF, que se hojea como una revista de papel. |
 | `condiciones.html` | Condiciones de uso y política de privacidad (reemplaza al antiguo Google Doc). Actualízala si la comunidad empieza a guardar datos nuevos. |
 
 Código compartido: `community-core.js` (Firebase), `firebase-config.js`, `site.css`, `site.js`. La portada usa `home.js` para el contador.
@@ -76,3 +77,31 @@ Ver `.env.example`: `DMC_API_USER`, `DMC_API_TOKEN` (tiempo) y `RESEND_API_KEY` 
 ## Episodios grabados
 
 Radio Conexión no transmite en vivo: todos los episodios son grabados y se publican desde el panel de administración.
+
+## Revista Conexión Positiva
+
+Cada edición tiene 5 buenas noticias y 8 páginas (portada, editorial, una noticia por página y contraportada).
+La página `/revista` muestra la última edición como un libro: las hojas se pasan deslizando, arrastrando la esquina,
+con los botones o con las flechas del teclado. También permite descargar el PDF y ver las ediciones anteriores
+(`/revista?edicion=AAAA-MM-DD`).
+
+Para publicar una edición nueva:
+
+1. Copia `revista/ediciones/2026-12-17.json` con la fecha del día (por ejemplo `revista/ediciones/2026-12-18.json`)
+   y cambia los textos: titular de portada, editorial y las 5 noticias (sección, ícono, título, bajada, párrafos, dato
+   destacado, fuente y enlace). Íconos disponibles: `sol`, `casa`, `corazon`, `hoja`, `estrella`.
+   Revisa siempre que cada dato coincida con la nota original. La editorial va firmada por Santiago Benedetto Abarca;
+   para otra firma agrega `"firma": { "nombre": "...", "cargo": "..." }`.
+2. Genera el PDF (necesita Playwright con Chromium):
+
+   ```
+   node scripts/revista/generar.js revista/ediciones/2026-12-18.json
+   ```
+
+   Crea `revista/pdf/<fecha>.pdf`, la imagen de portada `revista/portadas/<fecha>.jpg` y actualiza
+   `revista/ediciones/index.json`, que es lo que lee la página. Si un texto no cabe en su página, el script avisa
+   cuál es para acortarlo. Con `--vista-previa carpeta/` guarda además cada página como imagen.
+3. Sube los cambios: al publicarse en Vercel, `/revista` muestra la edición nueva.
+
+Las librerías del efecto de hoja (StPageFlip) y del lector de PDF (pdf.js) están copiadas en `assets/vendor/`,
+así la revista no depende de servicios externos.
