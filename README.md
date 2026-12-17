@@ -12,7 +12,7 @@ Sitio web de Radio Conexión: una comunidad privada de oyentes, más las página
 | `historia.html` | Historia de la radio, carta del fundador y museo de logos. |
 | `tiempo.html` + `weather.js` | Pronóstico de la Dirección Meteorológica de Chile. |
 | `participa.html` + `participa.js` | Formulario público "Participa en la radio": cualquiera (sin cuenta) postula para salir en un episodio. |
-| `revista.html` + `revista.js` | Revista diaria **Conexión Positiva**: 5 buenas noticias por día, en PDF, que se hojea como una revista de papel. |
+| `revista.html` + `revista.js` + `revista-comunidad.js` | Revista diaria **Conexión Positiva**: 5 buenas noticias por día, en PDF, que se hojea como una revista de papel. Se puede compartir, y los miembros reaccionan y comentan cada edición. |
 | `condiciones.html` | Condiciones de uso y política de privacidad (reemplaza al antiguo Google Doc). Actualízala si la comunidad empieza a guardar datos nuevos. |
 
 Código compartido: `community-core.js` (Firebase), `firebase-config.js`, `site.css`, `site.js`. La portada usa `home.js` para el contador.
@@ -55,7 +55,9 @@ compartido como **"Cualquier persona con el enlace"** para que se pueda reproduc
 - `requests/{id}`: `uid`, `name`, `type` (`cancion` | `saludo`), `text`, `to`, `status` (`nuevo` | `hecho`), `createdAt`.
   Los pedidos en espera usan las casillas `<uid>_1`, `<uid>_2` y `<uid>_3` (así las reglas limitan a 3); al leerse al
   aire, el panel los mueve a un documento nuevo con estado `hecho` y la casilla queda libre.
-- `reports/{comentario}_{uid}`: `reporterUid`, `episodeId`, `commentId`, `createdAt` (un reporte por persona).
+- `reports/{comentario}_{uid}`: `reporterUid`, `episodeId` (o `edicion` si es un comentario de la revista), `commentId`, `createdAt` (un reporte por persona).
+- `revistaEdiciones/{fecha}`: `hearts`, `smiles`, `ideas`, `claps` (listas de uid; lectura pública, solo totales en pantalla).
+- `revistaEdiciones/{fecha}/comentarios/{id}`: `uid`, `name`, `photoURL`, `text`, `createdAt`, `hearts`, `claps` (lectura pública; solo los miembros aprobados escriben).
 - `participations/{id}`: `name`, `email`, `phone`, `place`, `type` (`historia` | `entrevista` | `talento` | `tema` |
   `seccion` | `otro`), `idea`, `format` (`distancia` | `estudio` | `cualquiera`), `links`, `consent`,
   `status` (`nuevo` | `aceptada` | `rechazada`), `createdAt`, `reviewedAt`, `notifiedAt`. Creación pública validada por las reglas; solo la administración lee.
@@ -107,6 +109,23 @@ Para publicar una edición nueva:
    edición. `api/nueva-revista.js` envía un correo con la portada, las 5 noticias y el enlace a cada miembro aprobado
    que no lo haya desactivado en Mi perfil. Cada edición se avisa una sola vez: el envío queda registrado en
    `revista/{fecha}` (Firestore) con la cantidad de correos enviados.
+
+### Compartir, reacciones y comentarios
+
+- **Compartir**: debajo de la revista hay enlaces para WhatsApp, Facebook, X, Telegram, LinkedIn y correo, un botón
+  para copiar el enlace y, en teléfonos, el menú nativo para compartir. Cada opción comparte la edición que se está
+  viendo (`/revista?edicion=AAAA-MM-DD`). El botón **Compartir** de arriba abre ese menú en el teléfono o lleva a las
+  opciones en el computador. Cada botón lleva el ícono y el color de su red; los logos son de
+  [Simple Icons](https://simpleicons.org) (licencia CC0), pegados como SVG en `revista.html`.
+- **Reacciones** (❤️ Me encantó, 😊 Me alegró el día, 💡 Me inspiró, 👏 Aplausos): cualquiera ve los totales; solo los
+  miembros aprobados reaccionan. Se guardan en `revistaEdiciones/{fecha}` (`hearts`, `smiles`, `ideas`, `claps`:
+  listas de uid). `revista-comunidad.js` carga Firebase aparte, sin frenar el dibujo de la revista.
+- **Comentarios**: cualquiera los lee (con el nombre y la foto de quien comenta); solo los miembros aprobados comentan,
+  reaccionan con ❤️/👏 y reportan. A los demás se les invita a entrar o unirse a la comunidad. Se guardan en `revistaEdiciones/{fecha}/comentarios/{id}` con `uid`, `name`, `photoURL`, `text`,
+  `createdAt`, `hearts`, `claps`. Se pueden reportar: el reporte lleva `edicion` en vez de `episodeId` y aparece en
+  `/admin`, sección de comentarios reportados, donde se borra o se mantiene.
+
+Recuerda publicar las reglas (`firebase deploy --only firestore:rules`) para que funcionen.
 
 Las librerías del efecto de hoja (StPageFlip) y del lector de PDF (pdf.js) están copiadas en `assets/vendor/`,
 así la revista no depende de servicios externos.
