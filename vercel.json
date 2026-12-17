@@ -11,5 +11,11 @@
       "destination": "/comunidad",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/revista/:edicion(\\d{4}-\\d{2}-\\d{2})",
+      "destination": "/api/revista-compartir?edicion=:edicion"
+    }
   ]
 }

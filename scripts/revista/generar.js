@@ -9,6 +9,7 @@
  * Crea:
  *   revista/pdf/AAAA-MM-DD.pdf        la revista (8 páginas, tamaño A5)
  *   revista/portadas/AAAA-MM-DD.jpg   la portada en imagen, para el archivo
+ *   revista/og/AAAA-MM-DD.jpg         la imagen para compartir en redes (1200 × 630, ver og.js)
  *   revista/ediciones/index.json      el listado de ediciones que lee /revista
  *
  * Necesita Playwright con Chromium (npm i -D playwright && npx playwright install chromium).
@@ -17,6 +18,7 @@ const fs = require('fs');
 const path = require('path');
 const { pathToFileURL } = require('url');
 const { chromium } = require('playwright');
+const { generarOg, actualizarPagina } = require('./og');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const DIR = path.join(ROOT, 'revista');
@@ -236,9 +238,12 @@ function actualizarIndice() {
       titular: ed.portada.titular,
       noticias: ed.noticias.map(n => n.titulo),
       pdf: `revista/pdf/${ed.fecha}.pdf`,
-      portada: `revista/portadas/${ed.fecha}.jpg`
+      portada: `revista/portadas/${ed.fecha}.jpg`,
+      og: `revista/og/${ed.fecha}.jpg`
     }));
   fs.writeFileSync(path.join(carpeta, 'index.json'), JSON.stringify({ actualizado: new Date().toISOString(), ediciones }, null, 2) + '\n');
+  // La imagen de la última edición queda en las etiquetas para compartir de revista.html.
+  if (ediciones[0]) actualizarPagina(ediciones[0]);
   return ediciones.length;
 }
 
@@ -285,6 +290,7 @@ async function main() {
 
     await page.locator('.portada').screenshot({ path: path.join(DIR, 'portadas', `${ed.fecha}.jpg`), type: 'jpeg', quality: 82 });
     await page.pdf({ path: path.join(DIR, 'pdf', `${ed.fecha}.pdf`), preferCSSPageSize: true, printBackground: true });
+    await generarOg(browser, { fecha: ed.fecha, numero: ed.numero, titular: ed.portada.titular, noticias: ed.noticias.map(n => n.titulo) });
   } finally {
     await browser.close();
     fs.rmSync(html, { force: true });

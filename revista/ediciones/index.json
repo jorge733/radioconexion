@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-17T12:16:22.513Z",
+  "actualizado": "2026-12-17T15:23:19.082Z",
   "ediciones": [
     {
       "fecha": "2026-12-17",
@@ -13,7 +13,8 @@
         "Chile central, entre los tesoros de biodiversidad del planeta"
       ],
       "pdf": "revista/pdf/2026-12-17.pdf",
-      "portada": "revista/portadas/2026-12-17.jpg"
+      "portada": "revista/portadas/2026-12-17.jpg",
+      "og": "revista/og/2026-12-17.jpg"
     }
   ]
 }

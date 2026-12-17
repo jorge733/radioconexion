@@ -101,7 +101,8 @@ Para publicar una edición nueva:
    node scripts/revista/generar.js revista/ediciones/2026-12-18.json
    ```
 
-   Crea `revista/pdf/<fecha>.pdf`, la imagen de portada `revista/portadas/<fecha>.jpg` y actualiza
+   Crea `revista/pdf/<fecha>.pdf`, la imagen de portada `revista/portadas/<fecha>.jpg`, la imagen para compartir
+   `revista/og/<fecha>.jpg` y actualiza
    `revista/ediciones/index.json`, que es lo que lee la página. Si un texto no cabe en su página, el script avisa
    cuál es para acortarlo. Con `--vista-previa carpeta/` guarda además cada página como imagen.
 3. Sube los cambios: al publicarse en Vercel, `/revista` muestra la edición nueva.
@@ -114,9 +115,16 @@ Para publicar una edición nueva:
 
 - **Compartir**: debajo de la revista hay enlaces para WhatsApp, Facebook, X, Telegram, LinkedIn y correo, un botón
   para copiar el enlace y, en teléfonos, el menú nativo para compartir. Cada opción comparte la edición que se está
-  viendo (`/revista?edicion=AAAA-MM-DD`). El botón **Compartir** de arriba abre ese menú en el teléfono o lleva a las
+  viendo con su propia dirección, `/revista/AAAA-MM-DD`. El botón **Compartir** de arriba abre ese menú en el teléfono o lleva a las
   opciones en el computador. Cada botón lleva el ícono y el color de su red; los logos son de
   [Simple Icons](https://simpleicons.org) (licencia CC0), pegados como SVG en `revista.html`.
+- **Vista previa en redes (Open Graph)**: las redes no ejecutan JavaScript, así que `/revista/AAAA-MM-DD` la responde
+  `api/revista-compartir.js` (ruta en `vercel.json`) con el titular, la fecha, las 5 noticias y la imagen de esa edición,
+  y a las personas las lleva de inmediato a `/revista?edicion=AAAA-MM-DD`. La imagen (1200 × 630, portada + titular)
+  está en `revista/og/<fecha>.jpg`; la crea `generar.js` y, para ediciones antiguas, `node scripts/revista/og.js`.
+  `generar.js` también deja la imagen de la última edición en las etiquetas de `revista.html`, así que compartir
+  `/revista` a secas muestra la portada del día. Para que Facebook o WhatsApp olviden una vista previa vieja, pega el
+  enlace en el [depurador de Facebook](https://developers.facebook.com/tools/debug/) y pulsa "Volver a extraer".
 - **Reacciones** (❤️ Me encantó, 😊 Me alegró el día, 💡 Me inspiró, 👏 Aplausos): cualquiera ve los totales; solo los
   miembros aprobados reaccionan. Se guardan en `revistaEdiciones/{fecha}` (`hearts`, `smiles`, `ideas`, `claps`:
   listas de uid). `revista-comunidad.js` carga Firebase aparte, sin frenar el dibujo de la revista.

@@ -29,7 +29,9 @@ const SITIO = 'https://www.radioconexionweb.com';
 
 // Opciones para compartir: enlaces a cada red, copiar el enlace y el menú del teléfono (Web Share) si existe.
 function prepararCompartir(edicion) {
-  const url = `${SITIO}/revista?edicion=${edicion.fecha}`;
+  // Cada edición tiene su dirección para compartir: muestra su propia portada y titular en las redes
+  // (api/revista-compartir.js) y lleva a /revista?edicion=AAAA-MM-DD.
+  const url = `${SITIO}/revista/${edicion.fecha}`;
   const texto = `Conexión Positiva N.º ${edicion.numero}: ${edicion.titular}. Cinco buenas noticias de Radio Conexión.`;
   const u = encodeURIComponent(url);
   const t = encodeURIComponent(texto);
