@@ -115,7 +115,8 @@ Para publicar una edición nueva:
 - **Compartir**: debajo de la revista hay enlaces para WhatsApp, Facebook, X, Telegram, LinkedIn y correo, un botón
   para copiar el enlace y, en teléfonos, el menú nativo para compartir. Cada opción comparte la edición que se está
   viendo (`/revista?edicion=AAAA-MM-DD`). El botón **Compartir** de arriba abre ese menú en el teléfono o lleva a las
-  opciones en el computador.
+  opciones en el computador. Cada botón lleva el ícono y el color de su red; los logos son de
+  [Simple Icons](https://simpleicons.org) (licencia CC0), pegados como SVG en `revista.html`.
 - **Reacciones** (❤️ Me encantó, 😊 Me alegró el día, 💡 Me inspiró, 👏 Aplausos): cualquiera ve los totales; solo los
   miembros aprobados reaccionan. Se guardan en `revistaEdiciones/{fecha}` (`hearts`, `smiles`, `ideas`, `claps`:
   listas de uid). `revista-comunidad.js` carga Firebase aparte, sin frenar el dibujo de la revista.

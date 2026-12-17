@@ -1278,6 +1278,25 @@ html.dark .voice-banner { box-shadow: 0 18px 40px rgba(0, 0, 0, .35); }
   text-decoration: none; cursor: pointer; transition: border-color .15s ease, background .15s ease;
 }
 .revista__red:hover { border-color: var(--accent); background: var(--accent-soft); }
+.revista__red { gap: 8px; }
+.revista__red-icono { flex: none; width: 18px; height: 18px; }
+/* Color de cada red (tonos con buen contraste para el texto blanco) */
+.revista__red--whatsapp, .revista__red--facebook, .revista__red--x, .revista__red--telegram,
+.revista__red--linkedin, .revista__red--correo, .revista__red--copiar { --red: var(--ink); color: #fff; background: var(--red); border-color: var(--red); }
+.revista__red--whatsapp { --red: #0f8545; }
+.revista__red--facebook { --red: #166fe5; }
+.revista__red--x { --red: #000; }
+.revista__red--telegram { --red: #007bb8; }
+.revista__red--linkedin { --red: #0a66c2; }
+.revista__red--correo { --red: #545b53; }
+.revista__red--copiar { --red: var(--accent); color: #1d1606; }
+.revista__red--whatsapp:hover, .revista__red--facebook:hover, .revista__red--x:hover, .revista__red--telegram:hover,
+.revista__red--linkedin:hover, .revista__red--correo:hover, .revista__red--copiar:hover {
+  background: var(--red); border-color: var(--red); filter: brightness(1.12); transform: translateY(-1px);
+}
+.dark .revista__red--x { border-color: rgba(255, 255, 255, .35); }
+.dark .revista__red--correo { --red: #6b7369; }
+@media (prefers-reduced-motion: reduce) { .revista__red:hover { transform: none; } }
 .revista__compartir-aviso { min-height: 1.5em; margin: 10px 0 0; }
 .revista-opiniones { border-top: 1px solid var(--line); }
 .revista-opiniones__wrap { max-width: 760px; }
