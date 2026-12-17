@@ -3,9 +3,44 @@
 // es solo para miembros aprobados de la comunidad, igual que en los episodios.
 import {
   db, watchUser, signIn, isAdminUser, escapeHtml, avatarHtml, friendlyError,
-  doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, collection, query, orderBy,
+  doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, collection,
   serverTimestamp, arrayUnion, arrayRemove
 } from './community-core.js';
+import { firebaseConfig } from './firebase-config.js';
+
+// Lectura pública (reacciones y comentarios) directo por la API REST de Firestore: no depende de la sesión
+// ni de la conexión en tiempo real de la librería, y responde más rápido en el celular.
+const API = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents`;
+
+function valor(v) {
+  if (!v) return null;
+  if ('stringValue' in v) return v.stringValue;
+  if ('integerValue' in v) return Number(v.integerValue);
+  if ('doubleValue' in v) return v.doubleValue;
+  if ('booleanValue' in v) return v.booleanValue;
+  if ('timestampValue' in v) { const fecha = new Date(v.timestampValue); return { toDate: () => fecha }; }
+  if ('arrayValue' in v) return (v.arrayValue.values || []).map(valor);
+  if ('mapValue' in v) return campos(v.mapValue.fields);
+  return null;
+}
+// Mensaje para la persona, con el código del error para poder diagnosticarlo.
+function mensajeError(error) {
+  const texto = error?.code === 'tiempo-agotado'
+    ? 'La conexión con la comunidad no respondió a tiempo. Revisa tu internet e inténtalo de nuevo.'
+    : friendlyError(error);
+  return `${texto} (código: ${error?.code || error?.name || 'desconocido'})`;
+}
+
+const campos = fields => Object.fromEntries(Object.entries(fields || {}).map(([k, v]) => [k, valor(v)]));
+
+async function leerRest(ruta, parametros = {}) {
+  const url = new URL(`${API}/${ruta}`);
+  Object.entries({ key: firebaseConfig.apiKey, ...parametros }).forEach(([k, v]) => url.searchParams.set(k, v));
+  const respuesta = await conPlazo(fetch(url, { cache: 'no-store' }));
+  if (respuesta.status === 404) return null;
+  if (!respuesta.ok) throw Object.assign(new Error(`HTTP ${respuesta.status}`), { code: `http-${respuesta.status}` });
+  return respuesta.json();
+}
 
 // Reacciones a la edición completa (lista de uid por reacción en revistaEdiciones/{fecha}).
 const REACCIONES_EDICION = [
@@ -49,8 +84,8 @@ function pintarReacciones() {
 
 async function cargarReacciones() {
   try {
-    const snap = await conPlazo(getDoc(doc(db, 'revistaEdiciones', estado.fecha)));
-    estado.edicion = snap.exists() ? snap.data() : {};
+    const datos = await leerRest(`revistaEdiciones/${estado.fecha}`);
+    estado.edicion = datos ? campos(datos.fields) : {};
   } catch (error) {
     console.error(error);
     estado.edicion = {};
@@ -64,6 +99,10 @@ async function reaccionar(boton) {
     $('opiniones-entrar')?.focus();
     return;
   }
+  if (estado.errorSesion) {
+    avisoReacciones(mensajeError(estado.errorSesion));
+    return;
+  }
   if (!aprobado()) {
     avisoReacciones('Podrás reaccionar cuando tu solicitud a la comunidad esté aprobada.');
     return;
@@ -73,7 +112,7 @@ async function reaccionar(boton) {
   const agregar = !(estado.edicion[campo] || []).includes(uid);
   boton.disabled = true;
   try {
-    await setDoc(doc(db, 'revistaEdiciones', estado.fecha), { [campo]: agregar ? arrayUnion(uid) : arrayRemove(uid) }, { merge: true });
+    await conPlazo(setDoc(doc(db, 'revistaEdiciones', estado.fecha), { [campo]: agregar ? arrayUnion(uid) : arrayRemove(uid) }, { merge: true }));
     const lista = estado.edicion[campo] || [];
     estado.edicion[campo] = agregar ? [...lista, uid] : lista.filter(item => item !== uid);
     avisoReacciones(agregar ? '¡Gracias por tu reacción!' : '');
@@ -81,7 +120,7 @@ async function reaccionar(boton) {
     $('revista-reacciones').querySelector(`[data-reaccion="${campo}"]`)?.focus();
   } catch (error) {
     console.error(error);
-    avisoReacciones(friendlyError(error));
+    avisoReacciones(mensajeError(error));
     boton.disabled = false;
   }
 }
@@ -103,6 +142,13 @@ function invitacionHtml() {
           <a class="btn btn-ghost btn-sm" href="comunidad.html">Unirme a la comunidad</a>
         </div>
         <p class="alert" role="alert" id="opiniones-error"></p>
+      </div>`;
+  }
+  if (estado.errorSesion) {
+    return `
+      <div class="revista-comentarios__invitacion">
+        <p>No pudimos comprobar tu cuenta de la comunidad. ${escapeHtml(mensajeError(estado.errorSesion))}</p>
+        <div class="revista-comentarios__botones"><button type="button" class="btn btn-ghost btn-sm" id="comentarios-reintentar">Reintentar</button></div>
       </div>`;
   }
   const status = estado.member?.status;
@@ -173,20 +219,16 @@ async function cargarComentarios() {
   const cuerpo = $('comentarios-cuerpo');
   cuerpo.innerHTML = '<p class="muted small">Cargando comentarios…</p>';
   try {
-    const snap = await conPlazo(getDocs(query(collection(db, 'revistaEdiciones', estado.fecha, 'comentarios'), orderBy('createdAt', 'asc'))));
-    estado.comentarios = snap.docs.map(item => ({ id: item.id, ...item.data() }));
+    const datos = await leerRest(`revistaEdiciones/${estado.fecha}/comentarios`, { orderBy: 'createdAt', pageSize: '300' });
+    estado.comentarios = (datos?.documents || []).map(item => ({ id: item.name.split('/').pop(), ...campos(item.fields) }));
     estado.comentariosCargados = true;
     pintarComentarios();
   } catch (error) {
     console.error('No se pudieron cargar los comentarios', error);
-    const texto = error?.code === 'tiempo-agotado'
-      ? 'Los comentarios están tardando más de lo normal en cargar.'
-      : friendlyError(error);
     cuerpo.innerHTML = `
       <div class="revista-comentarios__invitacion">
-        <p>${escapeHtml(texto)}</p>
+        <p>No pudimos cargar los comentarios. ${escapeHtml(mensajeError(error))}</p>
         <div class="revista-comentarios__botones"><button type="button" class="btn btn-ghost btn-sm" id="comentarios-reintentar">Reintentar</button></div>
-        <p class="muted small">Código: ${escapeHtml(error?.code || error?.name || 'desconocido')}</p>
       </div>`;
   }
 }
@@ -206,12 +248,12 @@ async function comentar(form) {
       text: texto.slice(0, 500),
       createdAt: serverTimestamp()
     };
-    const ref = await addDoc(collection(db, 'revistaEdiciones', estado.fecha, 'comentarios'), comentario);
+    const ref = await conPlazo(addDoc(collection(db, 'revistaEdiciones', estado.fecha, 'comentarios'), comentario));
     estado.comentarios.push({ ...comentario, id: ref.id, createdAt: null });
     pintarComentarios();
   } catch (err) {
     console.error(err);
-    error.textContent = friendlyError(err);
+    error.textContent = mensajeError(err);
     boton.disabled = false;
   }
 }
@@ -224,12 +266,12 @@ async function reaccionarComentario(boton) {
   const agregar = !(c[campo] || []).includes(uid);
   boton.disabled = true;
   try {
-    await updateDoc(doc(db, 'revistaEdiciones', estado.fecha, 'comentarios', id), { [campo]: agregar ? arrayUnion(uid) : arrayRemove(uid) });
+    await conPlazo(updateDoc(doc(db, 'revistaEdiciones', estado.fecha, 'comentarios', id), { [campo]: agregar ? arrayUnion(uid) : arrayRemove(uid) }));
     c[campo] = agregar ? [...(c[campo] || []), uid] : c[campo].filter(item => item !== uid);
     pintarComentarios();
   } catch (error) {
     console.error(error);
-    alert(friendlyError(error));
+    alert(mensajeError(error));
     boton.disabled = false;
   }
 }
@@ -246,7 +288,7 @@ async function reportar(boton) {
   } catch (error) {
     // Si ya existía un reporte tuyo, las reglas no permiten repetirlo.
     if (String(error?.code).includes('permission-denied')) estado.reportados.add(id);
-    else { console.error(error); alert(friendlyError(error)); boton.disabled = false; return; }
+    else { console.error(error); alert(mensajeError(error)); boton.disabled = false; return; }
   }
   pintarComentarios();
 }
@@ -256,12 +298,12 @@ async function borrar(boton) {
   const id = boton.dataset.borrar;
   boton.disabled = true;
   try {
-    await deleteDoc(doc(db, 'revistaEdiciones', estado.fecha, 'comentarios', id));
+    await conPlazo(deleteDoc(doc(db, 'revistaEdiciones', estado.fecha, 'comentarios', id)));
     estado.comentarios = estado.comentarios.filter(item => item.id !== id);
     pintarComentarios();
   } catch (error) {
     console.error(error);
-    alert(friendlyError(error));
+    alert(mensajeError(error));
     boton.disabled = false;
   }
 }
@@ -270,12 +312,14 @@ async function borrar(boton) {
 async function alCambiarSesion(user) {
   estado.user = user;
   estado.member = null;
+  estado.errorSesion = null;
   if (user) {
     try {
-      const snap = await getDoc(doc(db, 'members', user.uid));
+      const snap = await conPlazo(getDoc(doc(db, 'members', user.uid)));
       estado.member = snap.exists() ? snap.data() : null;
     } catch (error) {
-      console.error(error);
+      console.error('No se pudo leer el perfil de la comunidad', error);
+      estado.errorSesion = error;
     }
   }
   pintarReacciones();
@@ -300,14 +344,16 @@ export function iniciarOpiniones(edicion) {
   cuerpo.addEventListener('click', async event => {
     if (event.target.closest('#comentarios-reintentar')) {
       cargarReacciones();
-      return cargarComentarios();
+      await cargarComentarios();
+      if (estado.user) alCambiarSesion(estado.user);
+      return;
     }
     if (event.target.closest('#opiniones-entrar')) {
       try {
         await signIn();
       } catch (error) {
         console.error(error);
-        $('opiniones-error').textContent = friendlyError(error);
+        $('opiniones-error').textContent = mensajeError(error);
       }
       return;
     }
