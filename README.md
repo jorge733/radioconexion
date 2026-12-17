@@ -49,7 +49,7 @@ compartido como **"Cualquier persona con el enlace"** para que se pueda reproduc
 ### Datos (Firestore)
 
 - `members/{uid}`: `name`, `bio`, `photoURL`, `favorites`, `status` (`pending` | `approved` | `rejected`), `createdAt`.
-- `members/{uid}/private/contact`: `email`, `episodeEmails` (solo lo ven la persona y la administración).
+- `members/{uid}/private/contact`: `email`, `episodeEmails`, `revistaEmails` (solo lo ven la persona y la administración).
 - `episodes/{id}`: `title`, `description`, `date` (AAAA-MM-DD), `driveId`, `createdAt`, `notifiedAt`.
 - `episodes/{id}/comments/{id}`: `uid`, `name`, `photoURL`, `text`, `createdAt`, `hearts`, `claps` (listas de uid).
 - `requests/{id}`: `uid`, `name`, `type` (`cancion` | `saludo`), `text`, `to`, `status` (`nuevo` | `hecho`), `createdAt`.
@@ -59,6 +59,7 @@ compartido como **"Cualquier persona con el enlace"** para que se pueda reproduc
 - `participations/{id}`: `name`, `email`, `phone`, `place`, `type` (`historia` | `entrevista` | `talento` | `tema` |
   `seccion` | `otro`), `idea`, `format` (`distancia` | `estudio` | `cualquiera`), `links`, `consent`,
   `status` (`nuevo` | `aceptada` | `rechazada`), `createdAt`, `reviewedAt`, `notifiedAt`. Creación pública validada por las reglas; solo la administración lee.
+- `revista/{fecha}`: `notifiedAt`, `sent` (correos enviados; -1 mientras se envía). Solo la administración.
 - `public/stats`: `members`, `episodes` (lectura pública; lo escribe el panel).
 
 Los permisos están en `firestore.rules`. **Hay que publicarlos** cada vez que cambien:
@@ -102,6 +103,10 @@ Para publicar una edición nueva:
    `revista/ediciones/index.json`, que es lo que lee la página. Si un texto no cabe en su página, el script avisa
    cuál es para acortarlo. Con `--vista-previa carpeta/` guarda además cada página como imagen.
 3. Sube los cambios: al publicarse en Vercel, `/revista` muestra la edición nueva.
+4. Avisa a la comunidad: en `/admin`, sección **Revista Conexión Positiva**, pulsa **Avisar a la comunidad** junto a la
+   edición. `api/nueva-revista.js` envía un correo con la portada, las 5 noticias y el enlace a cada miembro aprobado
+   que no lo haya desactivado en Mi perfil. Cada edición se avisa una sola vez: el envío queda registrado en
+   `revista/{fecha}` (Firestore) con la cantidad de correos enviados.
 
 Las librerías del efecto de hoja (StPageFlip) y del lector de PDF (pdf.js) están copiadas en `assets/vendor/`,
 así la revista no depende de servicios externos.
