@@ -1,0 +1,86 @@
+{
+  "fecha": "2026-12-17",
+  "numero": 1,
+  "portada": {
+    "titular": "Un cielo que sana y un mundo que se cuida",
+    "bajada": "Cinco noticias para empezar el día con buena energía: la capa de ozono, una ley para las familias chilenas, un país libre de una enfermedad antigua, un puente para pumas y un tesoro natural en el centro de Chile."
+  },
+  "editorial": "Las buenas noticias también son noticia. En esta revista reúno cada día cinco historias reales que muestran avances, cuidados y logros colectivos. No ignoro los problemas: elijo mirar también lo que está funcionando, porque eso inspira a seguir. Que esta edición te acompañe con un café y una sonrisa.",
+  "noticias": [
+    {
+      "seccion": "Planeta",
+      "icono": "sol",
+      "titulo": "Se cerró el agujero de ozono sobre la Antártica",
+      "bajada": "El servicio europeo Copernicus confirmó que el agujero de 2026 se cerró el 5 de diciembre y reiteró que la capa de ozono sigue en camino de recuperarse.",
+      "cuerpo": [
+        "Cada primavera austral se abre sobre la Antártica un agujero en la capa de ozono, el escudo que nos protege de la radiación ultravioleta. Este año fue uno de los más extensos desde 1979: en su punto máximo cubrió unos 27 millones de kilómetros cuadrados.",
+        "La buena noticia llegó el 7 de diciembre, cuando el Servicio de Vigilancia de la Atmósfera de Copernicus anunció que el agujero se había cerrado el día 5, al debilitarse el vórtice polar. Según los científicos, su gran tamaño se explicó por las condiciones meteorológicas y no por un retroceso en la recuperación.",
+        "Es el fruto de una decisión que el mundo tomó en 1987 con el Protocolo de Montreal, que prohibió los gases que destruían el ozono. Las proyecciones indican que la capa volverá a los niveles de 1980 hacia 2040 en la mayor parte del planeta y hacia 2066 sobre la Antártica."
+      ],
+      "dato": "1987",
+      "datoTexto": "año del Protocolo de Montreal, el acuerdo que hace posible la recuperación",
+      "fuente": "Copernicus (CAMS), vía Euronews y EFE",
+      "url": "https://es.euronews.com/2026/12/08/el-agujero-de-ozono-sobre-la-antartida-se-cierra-al-debilitarse-el-vortice-polar"
+    },
+    {
+      "seccion": "Chile",
+      "icono": "casa",
+      "titulo": "Sala Cuna Universal: lista para ser ley",
+      "bajada": "Tras casi cinco años de debate, el Congreso despachó el proyecto que extiende el derecho a sala cuna a más madres y padres trabajadores.",
+      "cuerpo": [
+        "El 25 de noviembre, el Senado aprobó los últimos cambios al proyecto de Sala Cuna Universal y lo dejó en condiciones de ser promulgado. Es el cierre de una tramitación que tomó casi cinco años.",
+        "La nueva norma elimina el requisito de que solo las empresas con 20 o más trabajadoras ofrezcan sala cuna. Para financiarla se crea un Fondo de Sala Cuna con una cotización del empleador de 0,30 % de las remuneraciones, que se compensa con una rebaja equivalente en el seguro de cesantía.",
+        "El beneficio comenzará a regir un año después de su publicación en el Diario Oficial y se implementará de forma gradual en cuatro años. Una buena noticia para la conciliación entre trabajo y familia, y para que más mujeres puedan sumarse al empleo formal."
+      ],
+      "dato": "20",
+      "datoTexto": "trabajadoras: el mínimo que se elimina para tener derecho a sala cuna",
+      "fuente": "Emol, Chilevisión y Diario Constitucional",
+      "url": "https://www.emol.com/noticias/Nacional/2026/11/25/1218209/senado-despacha-sala-cuna-congreso.html"
+    },
+    {
+      "seccion": "Salud",
+      "icono": "corazon",
+      "titulo": "Namibia vence al tracoma, la principal causa infecciosa de ceguera",
+      "bajada": "La Organización Mundial de la Salud validó que el país africano eliminó el tracoma como problema de salud pública.",
+      "cuerpo": [
+        "El tracoma es una infección bacteriana de los ojos que, tras repetirse durante años, puede causar ceguera irreversible. Afecta sobre todo a comunidades con poco acceso a agua limpia y saneamiento.",
+        "A comienzos de diciembre, la OMS validó que Namibia lo eliminó como problema de salud pública. Es el país número 12 de la región africana y el número 35 del mundo en lograrlo.",
+        "Lo notable es el camino: en lugar de un programa especial, Namibia integró la vigilancia y el tratamiento del tracoma en sus servicios habituales de salud ocular. El país seguirá vigilando para que la enfermedad no regrese."
+      ],
+      "dato": "35",
+      "datoTexto": "países del mundo ya eliminaron el tracoma como problema de salud pública",
+      "fuente": "Organización Mundial de la Salud, oficina para África",
+      "url": "https://afro.who.int/countries/namibia/news/namibia-eliminates-trachoma-public-health-problem"
+    },
+    {
+      "seccion": "Naturaleza",
+      "icono": "hoja",
+      "titulo": "Abre el paso de fauna más grande del mundo",
+      "bajada": "Un puente verde sobre una autopista de diez pistas cerca de Los Ángeles permitirá que pumas, linces y otros animales crucen sin peligro.",
+      "cuerpo": [
+        "En Agoura Hills, California, se inauguró a comienzos de diciembre el Wallis Annenberg Wildlife Crossing, un puente cubierto de vegetación nativa que atraviesa las diez pistas de la autopista 101.",
+        "La obra, de unos 114 millones de dólares, vuelve a unir las montañas de Santa Mónica con las colinas de Simi. Durante décadas, la autopista dejó aisladas a las poblaciones de pumas, lo que ponía en riesgo su diversidad genética.",
+        "Incluso antes de la inauguración, una cámara con sensor de movimiento registró a un coyote cruzando el puente: probablemente el primer mamífero en usarlo. Sus impulsores lo presentan como el paso de fauna más grande del mundo y un modelo para otras ciudades."
+      ],
+      "dato": "10",
+      "datoTexto": "pistas de autopista que ahora los animales pueden cruzar por arriba",
+      "fuente": "AP, vía FOX LA y medios asociados",
+      "url": "https://www.foxla.com/news/wallis-annenberg-wildlife-crossing-officially-opens-101-freeway-agoura-hills"
+    },
+    {
+      "seccion": "Ciencia",
+      "icono": "estrella",
+      "titulo": "Chile central, entre los tesoros de biodiversidad del planeta",
+      "bajada": "Un estudio internacional incluyó a los ecosistemas del centro y los bosques templados del sur de Chile entre los 49 puntos prioritarios para la conservación mundial.",
+      "cuerpo": [
+        "Un equipo de científicos de distintos países publicó en la revista Science Advances un mapa de los lugares donde proteger la naturaleza tiene más impacto. Una región que abarca Chile central y los bosques templados del sur quedó en la lista de 49 puntos críticos.",
+        "Estar en ese mapa es un reconocimiento a la riqueza única de nuestro territorio, con especies que no existen en ningún otro lugar del mundo. También es una invitación: estos lugares son prioridades para la inversión y la cooperación internacional en conservación.",
+        "La noticia llega mientras Chile avanza en su nuevo Servicio de Biodiversidad y Áreas Protegidas. Conocer lo que tenemos es el primer paso para cuidarlo."
+      ],
+      "dato": "49",
+      "datoTexto": "puntos críticos de biodiversidad en el mundo; uno está en Chile",
+      "fuente": "BioBioChile, sobre un estudio en Science Advances",
+      "url": "https://www.biobiochile.cl/noticias/ciencia-y-tecnologia/medio-ambiente-cyt/2026/12/15/cientificos-identifican-zona-de-chile-entre-49-puntos-criticos-donde-urge-proteger-la-biodiversidad.shtml"
+    }
+  ]
+}

@@ -7,6 +7,11 @@
     <image:image><image:loc>https://www.radioconexionweb.com/assets/marca/og-imagen.jpg?v=2</image:loc></image:image>
   </url>
   <url>
+    <loc>https://www.radioconexionweb.com/revista</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
     <loc>https://www.radioconexionweb.com/comunidad</loc>
     <lastmod>2026-11-16</lastmod>
   </url>
