@@ -93,8 +93,8 @@ Para publicar una edición nueva:
 1. Copia `revista/ediciones/2026-12-17.json` con la fecha del día (por ejemplo `revista/ediciones/2026-12-18.json`)
    y cambia los textos: titular de portada, editorial y las 5 noticias (sección, ícono, título, bajada, párrafos, dato
    destacado, fuente y enlace). Íconos disponibles: `sol`, `casa`, `corazon`, `hoja`, `estrella`.
-   Revisa siempre que cada dato coincida con la nota original. La editorial va firmada por Santiago Benedetto Abarca;
-   para otra firma agrega `"firma": { "nombre": "...", "cargo": "..." }`.
+   Revisa siempre que cada dato coincida con la nota original. La editorial sale sin firma;
+   si alguna vez quieres firmarla, agrega `"firma": { "nombre": "...", "cargo": "..." }`.
 2. Genera el PDF (necesita Playwright con Chromium):
 
    ```

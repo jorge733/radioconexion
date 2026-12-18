@@ -1,0 +1,86 @@
+{
+  "fecha": "2026-12-18",
+  "numero": 2,
+  "portada": {
+    "titular": "Luz antigua, mares compartidos y un país sin malaria",
+    "bajada": "Cinco noticias para cerrar la semana con buen ánimo: una galaxia casi intacta vista desde Chile, Valparaíso postula a cuidar la alta mar, Bután vence a la malaria, vuelven los guacamayos y aparece un mamífero nuevo."
+  },
+  "editorial": "Esta semana me quedé pensando en la paciencia. Bután trabajó sesenta años para despedirse de la malaria; en Argentina, cada pichón de guacamayo es fruto de años de cuidado; y la luz de una galaxia viajó miles de millones de años para llegar a un telescopio en Chile. Las buenas noticias casi nunca son golpes de suerte: son trabajo constante que un día da fruto. Ojalá esta edición te contagie esa paciencia esperanzada.",
+  "noticias": [
+    {
+      "seccion": "Chile",
+      "icono": "estrella",
+      "titulo": "Desde Chile ven la galaxia más pura jamás observada",
+      "bajada": "El telescopio Gemini Sur captó una galaxia casi sin elementos pesados, un vestigio de la química del universo recién nacido.",
+      "cuerpo": [
+        "Un equipo liderado por el Instituto Max Planck de Astronomía publicó el 16 de diciembre en la revista Nature el hallazgo de UMP-DLA-1, a la que el observatorio NOIRLab describe como la galaxia químicamente más prístina observada hasta ahora.",
+        "La detectaron con el espectrógrafo GHOST del telescopio Gemini Sur, en Chile, casi por casualidad: la luz de un cuásar lejano atravesó su gas y reveló que está hecha casi solo de hidrógeno y helio, los elementos que dejó el Big Bang. Es tan pequeña que tendría menos de 10.000 estrellas.",
+        "Según los investigadores, no se esperaba encontrar una galaxia tan pura en esa época del universo. El hallazgo abre una nueva pista para entender cómo nacieron las primeras estrellas, y otra vez lo hace desde los cielos de nuestro país."
+      ],
+      "dato": "1.100",
+      "datoTexto": "millones de años tenía el universo en la imagen que vemos de esta galaxia",
+      "fuente": "NOIRLab y Nature, vía BioBioChile",
+      "url": "https://www.biobiochile.cl/noticias/ciencia-y-tecnologia/astronomia/2026/12/17/detectan-desde-chile-la-galaxia-mas-pristina-del-universo-primitivo.shtml"
+    },
+    {
+      "seccion": "Planeta",
+      "icono": "sol",
+      "titulo": "Valparaíso postula a ser la casa del tratado que cuida la alta mar",
+      "bajada": "Chile y Bélgica presentaron en Valparaíso su candidatura conjunta para albergar la Secretaría del Tratado de Alta Mar.",
+      "cuerpo": [
+        "La alta mar, esas aguas que no pertenecen a ningún país, cubre gran parte del océano. El Tratado de Alta Mar, conocido como BBNJ, busca proteger su biodiversidad, y su Secretaría Técnica necesita una sede.",
+        "En una ceremonia en Valparaíso, encabezada por el canciller Francisco Pérez Mackenna y el embajador de Bélgica en Chile, Francis Sobry, ambos países presentaron su propuesta común: la Secretaría quedaría en Valparaíso y Bruselas albergaría la infraestructura de su sistema de intercambio de información.",
+        "La decisión se tomará en la primera Conferencia de las Partes del tratado, entre el 11 y el 22 de enero de 2027 en Nueva York, donde la candidatura compite con la ciudad china de Xiamen. Sea cual sea el resultado, es una muestra de cooperación para cuidar el océano."
+      ],
+      "dato": "2027",
+      "datoTexto": "en enero se decide la sede, en la primera conferencia del tratado",
+      "fuente": "24horas.cl y Ministerio del Medio Ambiente",
+      "url": "https://www.24horas.cl/actualidad/nacional/chile-y-belgica-presentan-candidatura-conjunta-para-instalar-valparaiso-tratado-de-alta-mar"
+    },
+    {
+      "seccion": "Salud",
+      "icono": "corazon",
+      "titulo": "Bután, libre de malaria tras seis décadas de trabajo",
+      "bajada": "La Organización Mundial de la Salud certificó que el país del Himalaya eliminó la transmisión local de la enfermedad.",
+      "cuerpo": [
+        "El 16 de diciembre, la OMS anunció que Bután recibió la certificación de país libre de malaria, una enfermedad transmitida por mosquitos que todavía afecta a millones de personas en el mundo.",
+        "El camino comenzó en 1964 con un programa nacional contra la malaria. Según la OMS, la clave fue integrar la vigilancia en los servicios de salud habituales, revisar a los trabajadores que cruzan la frontera y coordinarse con India. Desde 2022 el país no registra casos de contagio local.",
+        "Con este logro, Bután se suma a Maldivas, Sri Lanka y Timor-Leste como los países del Sudeste Asiático certificados por la OMS. El organismo recuerda que el riesgo de que la enfermedad regrese sigue presente, por lo que la vigilancia continuará."
+      ],
+      "dato": "1964",
+      "datoTexto": "año en que Bután inició su programa nacional contra la malaria",
+      "fuente": "Organización Mundial de la Salud",
+      "url": "https://www.who.int/news/item/16-12-2026-bhutan-certified-malaria-free-by-who"
+    },
+    {
+      "seccion": "Naturaleza",
+      "icono": "hoja",
+      "titulo": "Cuatro pichones dan esperanza al maracaná lomo rojo en Argentina",
+      "bajada": "En la Fundación Temaikèn nacieron cuatro crías de un guacamayo que hace décadas no se ve en libertad en el país.",
+      "cuerpo": [
+        "El maracaná lomo rojo es un pequeño guacamayo que desapareció de los bosques argentinos por la tala de árboles grandes, el tráfico como mascota y la persecución. Hoy está catalogado en peligro crítico en Argentina, aunque aún vive en Brasil y Paraguay.",
+        "En la Fundación Temaikèn, en Escobar, nacieron cuatro pichones durante su segunda temporada reproductiva consecutiva. Sus cuidadores destacan que cada cría enseña algo nuevo sobre una especie de la que se sabe muy poco.",
+        "El trabajo es conjunto con Aves Argentinas, que recibe ejemplares en la Reserva El Puente Verde, en Misiones, para que se adapten e integren a una bandada. La meta es que la especie vuelva a volar en su hábitat histórico."
+      ],
+      "dato": "4",
+      "datoTexto": "pichones nacidos en la segunda temporada reproductiva seguida",
+      "fuente": "Fundación Temaikèn y Aves Argentinas, vía La República",
+      "url": "https://larepublica.pe/mundo/2026/12/17/esta-ave-desaparecio-en-argentina-por-la-tala-y-el-trafico-ilegal-hace-casi-40-anos-pero-cuatro-pichones-podrian-cambiar-el-futuro-de-esta-especie-amenazada-1590435"
+    },
+    {
+      "seccion": "Ciencia",
+      "icono": "estrella",
+      "titulo": "Descubren un mamífero nuevo en las montañas de Colorado",
+      "bajada": "Una pequeña musaraña es el primer mamífero terrestre nuevo de Estados Unidos descrito con ejemplares recién recolectados desde 1938.",
+      "cuerpo": [
+        "Investigadores de la Universidad de Colorado en Boulder, liderados por la bióloga Christy McCain, describieron en la revista Journal of Mammalogy una nueva especie: la musaraña Sorex miipuvuchi.",
+        "Vive en una franja estrecha de las montañas San Juan, en el suroeste de Colorado, entre unos 2.300 y 2.600 metros de altura. Su nombre viene de una palabra del pueblo ute que significa “diminuto”, en honor a los pueblos indígenas de la zona.",
+        "Es uno de los mamíferos más pequeños del mundo y hasta ahora se conocen unos nueve ejemplares. El equipo planea nuevas salidas a terreno para saber cuán extendida está y si necesita protección. Aún quedan especies por conocer, incluso muy cerca de nosotros."
+      ],
+      "dato": "1938",
+      "datoTexto": "año del anterior hallazgo comparable de un mamífero terrestre en EE. UU.",
+      "fuente": "Universidad de Colorado Boulder, vía Axios",
+      "url": "https://www.axios.com/local/boulder/2026/12/15/new-shrew-species-colorado-mammal-discovery"
+    }
+  ]
+}

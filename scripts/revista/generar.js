@@ -23,7 +23,6 @@ const { generarOg, actualizarPagina } = require('./og');
 const ROOT = path.resolve(__dirname, '..', '..');
 const DIR = path.join(ROOT, 'revista');
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-const FIRMA = { nombre: 'Santiago Benedetto Abarca', cargo: 'Locutor y propietario de Radio Conexión' };
 const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -75,7 +74,7 @@ function plantilla(ed) {
     <p class="volanta">Editorial</p>
     <h2 class="titulo-seccion">Hoy elijo mirar<br><em>lo que funciona</em></h2>
     <p class="editorial__texto">${esc(ed.editorial)}</p>
-    <div class="firma"><b>${esc(ed.firma?.nombre || FIRMA.nombre)}</b><span>${esc(ed.firma?.cargo || FIRMA.cargo)}</span></div>
+    ${ed.firma?.nombre ? `<div class="firma"><b>${esc(ed.firma.nombre)}</b>${ed.firma.cargo ? `<span>${esc(ed.firma.cargo)}</span>` : ''}</div>` : ''}
     <h3 class="sumario__titulo">En esta edición</h3>
     <ol class="sumario">
       ${ed.noticias.map((n, i) => `<li>${icono(n.icono)}<div><span class="sumario__sec">${esc(n.seccion)} · pág. ${i + 3}</span><span class="sumario__tit">${esc(n.titulo)}</span></div></li>`).join('')}
