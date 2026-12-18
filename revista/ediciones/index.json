@@ -1,6 +1,21 @@
 {
-  "actualizado": "2026-12-17T15:23:19.082Z",
+  "actualizado": "2026-12-18T12:46:12.068Z",
   "ediciones": [
+    {
+      "fecha": "2026-12-18",
+      "numero": 2,
+      "titular": "Luz antigua, mares compartidos y un país sin malaria",
+      "noticias": [
+        "Desde Chile ven la galaxia más pura jamás observada",
+        "Valparaíso postula a ser la casa del tratado que cuida la alta mar",
+        "Bután, libre de malaria tras seis décadas de trabajo",
+        "Cuatro pichones dan esperanza al maracaná lomo rojo en Argentina",
+        "Descubren un mamífero nuevo en las montañas de Colorado"
+      ],
+      "pdf": "revista/pdf/2026-12-18.pdf",
+      "portada": "revista/portadas/2026-12-18.jpg",
+      "og": "revista/og/2026-12-18.jpg"
+    },
     {
       "fecha": "2026-12-17",
       "numero": 1,
