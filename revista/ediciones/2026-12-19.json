@@ -1,0 +1,86 @@
+{
+  "fecha": "2026-12-19",
+  "numero": 3,
+  "portada": {
+    "titular": "Un cable al otro lado del Pacífico y música para todos",
+    "bajada": "Chile ya tiene su conexión submarina con Oceanía, una científica abre camino, el Estadio Nacional se llena de ópera gratis, la salud mundial suma avances y Costa Rica descubre 79 especies."
+  },
+  "editorial": "Hoy me gusta pensar en los puentes. Un cable que cruza casi quince mil kilómetros de océano para unirnos con el otro lado del mundo; una científica que, después de toda una vida estudiando la miel chilena, abre una puerta que estaba cerrada para las mujeres; y miles de personas que esta noche van a compartir la misma música, gratis, en un estadio. Las buenas noticias muchas veces son eso: conexiones que nos acercan. Que esta edición sea tu puente a un buen fin de semana.",
+  "noticias": [
+    {
+      "seccion": "Chile",
+      "icono": "sol",
+      "titulo": "Llega el Cable Humboldt: Chile se conecta directo con Oceanía",
+      "bajada": "El cable submarino de fibra óptica tocó tierra en Santo Domingo y completó su tramo bajo el mar hasta Sídney, en Australia.",
+      "cuerpo": [
+        "El 18 de diciembre, el Cable Humboldt fue llevado a la orilla desde un barco especializado en la playa Las Brisas de Santo Domingo, en la Región de Valparaíso. Con eso quedó construido todo el tramo submarino entre Chile y Australia.",
+        "Es un proyecto conjunto de Google y la empresa estatal Desarrollo País, con una inversión cercana a 400 millones de dólares. El cable mide unos 14.800 kilómetros y convierte a Chile en el primer país de Sudamérica con conexión directa a Oceanía y Asia-Pacífico.",
+        "Ahora viene la etapa en tierra: la estación de llegada en Santo Domingo y la fibra hacia Santiago. Según la Subsecretaría de Telecomunicaciones, se espera que el cable entre en funcionamiento en diciembre de 2027."
+      ],
+      "dato": "14.800",
+      "datoTexto": "kilómetros de fibra óptica bajo el océano Pacífico, de Valparaíso a Sídney",
+      "fuente": "Subtel, BioBioChile y Emol",
+      "url": "https://www.biobiochile.cl/noticias/economia/actualidad-economica/2026/12/18/llega-el-cable-humboldt-y-chile-se-convierte-en-el-primer-pais-de-sudamerica-con-conexion-a-oceania.shtml"
+    },
+    {
+      "seccion": "Ciencia",
+      "icono": "estrella",
+      "titulo": "Gloria Montenegro, la primera mujer en ganar este Premio Nacional",
+      "bajada": "La académica de la Universidad Católica recibió el Premio Nacional de Ciencias Aplicadas y Tecnológicas 2026, que hasta ahora solo habían ganado hombres.",
+      "cuerpo": [
+        "El 15 de diciembre se entregaron los Premios Nacionales 2026. Entre los galardonados estuvo Gloria Montenegro Rizzardini, profesora emérita de la Facultad de Agronomía y Sistemas Naturales de la Pontificia Universidad Católica de Chile.",
+        "El jurado la eligió por unanimidad. Su trabajo más conocido es el estudio de las propiedades biológicas de la miel chilena y de otros productos de las abejas, y ha liderado más de 30 proyectos de investigación e innovación.",
+        "Es la primera mujer en recibir el Premio Nacional de Ciencias Aplicadas y Tecnológicas. Al conocer la noticia lo dijo con claridad: “Abro el camino para que más mujeres lo ganen”."
+      ],
+      "dato": "30+",
+      "datoTexto": "proyectos de investigación e innovación liderados por Gloria Montenegro",
+      "fuente": "Ministerio de Educación, CNN Chile y Universidad Católica",
+      "url": "https://www.cnnchile.com/pais/gloria-montenegro-se-convierte-en-la-primera-mujer-en-recibir-el-premio-nacional-de-ciencias-aplicadas-y-tecnologicas-abro-el-camino-para-que-mas-mujeres-lo-ganen/"
+    },
+    {
+      "seccion": "Cultura",
+      "icono": "estrella",
+      "titulo": "Una gala de ópera gratis llena el Estadio Nacional",
+      "bajada": "La Orquesta Sinfónica Nacional y el Coro Sinfónico de la Universidad de Chile ofrecen hoy un concierto abierto a todo el público.",
+      "cuerpo": [
+        "Este sábado 19 de diciembre, a las 19:30, el Estadio Nacional recibe el tercer concierto sinfónico gratuito de la Universidad de Chile: una gala lírica con obras de Verdi, Puccini, Wagner y Bizet, y también del compositor chileno Enrique Soro.",
+        "Sobre el escenario estarán la Orquesta Sinfónica Nacional de Chile y el Coro Sinfónico de la Universidad de Chile, bajo la dirección del maestro finlandés Ari Rasilainen. Los organizadores esperan a más de 35 mil personas.",
+        "Quien no pueda ir, podrá verlo igual: la transmisión para todo el país estará a cargo de TVN y de los medios de la Universidad de Chile. La música clásica, sin entrada pagada y para todos."
+      ],
+      "dato": "35 mil",
+      "datoTexto": "personas esperadas en el concierto gratuito del Estadio Nacional",
+      "fuente": "Universidad de Chile, vía Meganoticias y Pauta",
+      "url": "https://www.meganoticias.cl/tendencias/537780-concierto-gratuito-estadio-nacional-orquesta-sinfonica-entradas-02-12-2026.html"
+    },
+    {
+      "seccion": "Salud",
+      "icono": "corazon",
+      "titulo": "La OMS hace un balance de 2026: más vacunas y menos muertes por sarampión",
+      "bajada": "En su resumen de fin de año, la Organización Mundial de la Salud destacó avances en vacunación, esperanza de vida y eliminación de enfermedades.",
+      "cuerpo": [
+        "A mediados de diciembre, la OMS presentó su balance del año. Pese a los conflictos y a los recortes de financiamiento, informó avances importantes en esperanza de vida, vacunación y eliminación de enfermedades.",
+        "Las muertes por sarampión llegaron a un mínimo histórico en el mundo. La campaña “Big Catch-Up”, apoyada por la OMS, entregó cerca de 160 millones de dosis a unos 21 millones de niñas y niños de 36 países que se habían quedado sin vacunas.",
+        "Además, el lenacapavir, una inyección que se aplica dos veces al año para prevenir el VIH, ya comenzó a llegar a 190 mil personas en nueve países africanos. La OMS también advirtió que hay que sostener la vacunación para no perder lo ganado."
+      ],
+      "dato": "160 M",
+      "datoTexto": "de dosis de vacunas para niñas y niños que se habían quedado sin vacunar",
+      "fuente": "Organización Mundial de la Salud, vía Xinhua y The Star",
+      "url": "https://www.thestar.com.my/news/world/2026/12/17/who-reports-strong-2026-health-gains-despite-persistent-crises"
+    },
+    {
+      "seccion": "Naturaleza",
+      "icono": "hoja",
+      "titulo": "Costa Rica suma 79 especies nuevas de moscas en un solo parque",
+      "bajada": "Un equipo internacional las describió en el Área de Conservación Guanacaste, con la ayuda clave de parataxónomos costarricenses.",
+      "cuerpo": [
+        "Un estudio publicado el 17 de diciembre en la revista Biodiversity Data Journal describió 79 especies de moscas que la ciencia no conocía, todas del Área de Conservación Guanacaste, en el noroeste de Costa Rica.",
+        "Pertenecen al género Lespesia, moscas que ayudan a controlar a las orugas de otros insectos. Con este trabajo, la cantidad de especies conocidas de ese género casi se duplica.",
+        "Varias de las especies llevan el nombre de parataxónomos costarricenses: personas de las comunidades locales, formadas como especialistas en biodiversidad, cuyo trabajo de terreno hizo posible el hallazgo. Un reconocimiento merecido a quienes cuidan y conocen su territorio."
+      ],
+      "dato": "79",
+      "datoTexto": "especies de moscas nuevas para la ciencia, descritas en un solo parque",
+      "fuente": "Tico Times, sobre un estudio en Biodiversity Data Journal",
+      "url": "https://ticotimes.net/2026/12/18/costa-rica-79-new-fly-species-guanacaste"
+    }
+  ]
+}

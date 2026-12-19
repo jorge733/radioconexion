@@ -1,6 +1,21 @@
 {
-  "actualizado": "2026-12-18T12:46:12.068Z",
+  "actualizado": "2026-12-19T10:38:19.046Z",
   "ediciones": [
+    {
+      "fecha": "2026-12-19",
+      "numero": 3,
+      "titular": "Un cable al otro lado del Pacífico y música para todos",
+      "noticias": [
+        "Llega el Cable Humboldt: Chile se conecta directo con Oceanía",
+        "Gloria Montenegro, la primera mujer en ganar este Premio Nacional",
+        "Una gala de ópera gratis llena el Estadio Nacional",
+        "La OMS hace un balance de 2026: más vacunas y menos muertes por sarampión",
+        "Costa Rica suma 79 especies nuevas de moscas en un solo parque"
+      ],
+      "pdf": "revista/pdf/2026-12-19.pdf",
+      "portada": "revista/portadas/2026-12-19.jpg",
+      "og": "revista/og/2026-12-19.jpg"
+    },
     {
       "fecha": "2026-12-18",
       "numero": 2,
