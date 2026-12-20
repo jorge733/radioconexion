@@ -1,0 +1,86 @@
+{
+  "fecha": "2026-12-20",
+  "numero": 4,
+  "portada": {
+    "titular": "Lo pequeño también cambia el mundo",
+    "bajada": "Santiago recibe un gran hospital nuevo, una chinita sorprende en la altura de Atacama, un puñado de tierra trae un antibiótico, el agua limpia salva millones de vidas y el jaguar gana un corredor."
+  },
+  "editorial": "Esta semana me quedé pensando en las cosas pequeñas. Una chinita de pocos milímetros que nadie había descrito, viviendo a más de cuatro mil metros. Un puñado de tierra guardado durante veinte años en un laboratorio, que de pronto esconde un antibiótico contra la tuberculosis. Una llave de agua limpia y un baño digno, que parecen poca cosa y han salvado millones de vidas. Muchas veces lo grande empieza así, en lo chico y con paciencia. Que este domingo te encuentre con tiempo para mirar los detalles.",
+  "noticias": [
+    {
+      "seccion": "Chile",
+      "icono": "casa",
+      "titulo": "El nuevo Hospital del Salvador y el Instituto de Geriatría ya tienen sus llaves",
+      "bajada": "El Ministerio de Obras Públicas entregó al Ministerio de Salud el complejo, que sumará 641 camas a la salud pública.",
+      "cuerpo": [
+        "A mediados de diciembre, el Ministerio de Obras Públicas entregó al Ministerio de Salud las nuevas instalaciones del Hospital del Salvador y del Instituto Nacional de Geriatría, en Providencia, tras años de obras y demoras.",
+        "El Hospital del Salvador pasará de unas 300 a cerca de 500 camas, y el Instituto Nacional de Geriatría triplicará su capacidad, de 40 a unas 120 camas. En total, el complejo sumará 641 camas a la red pública, con una inversión cercana a 400 millones de dólares.",
+        "Ahora comienza la habilitación clínica de los edificios. Según el Ministerio de Salud, la apertura del hospital se espera para el primer semestre de 2027, y será un gran apoyo para la atención de las personas mayores."
+      ],
+      "dato": "641",
+      "datoTexto": "camas nuevas para la salud pública entre el hospital y el Instituto de Geriatría",
+      "fuente": "Ministerio de Salud, Pauta y 24horas",
+      "url": "https://www.minsal.cl/ministerio-de-salud-recibe-del-mop-las-nuevas-instalaciones-del-hospital-del-salvador-y-el-instituto-nacional-de-geriatria/"
+    },
+    {
+      "seccion": "Naturaleza",
+      "icono": "hoja",
+      "titulo": "Una chinita nueva para la ciencia vive a más de 4.000 metros en Atacama",
+      "bajada": "Investigadores chilenos describieron Eriopis maricunga, que habita en los bofedales de las lagunas Santa Rosa y Verde.",
+      "cuerpo": [
+        "Un equipo de la Universidad del Desarrollo, la Universidad de Atacama y la Sociedad Chilena de Entomología describió una especie de chinita que la ciencia no conocía. El estudio se publicó en la revista Alpine Entomology.",
+        "Se llama Eriopis maricunga y vive en los bofedales de las lagunas Santa Rosa y Verde, en la Región de Atacama, a más de 4.000 metros de altura. Es la especie de su género encontrada más al sur de Sudamérica por sobre esa altitud.",
+        "Para reconocerla, los especialistas estudiaron en el laboratorio su forma y sus colores. Los autores también llaman a proteger los bofedales de la cuenca del salar de Maricunga, que son el hogar de esta pequeña vecina de la cordillera."
+      ],
+      "dato": "4.000",
+      "datoTexto": "metros de altura: ahí vive la nueva chinita de Atacama",
+      "fuente": "Meteored y 24horas, sobre un estudio en Alpine Entomology",
+      "url": "https://www.meteored.cl/noticias/ciencia/descubren-una-nueva-especie-de-chinita-que-habita-los-salares-de-atacama.html"
+    },
+    {
+      "seccion": "Ciencia",
+      "icono": "estrella",
+      "titulo": "Un puñado de tierra guardaba un potente antibiótico contra la tuberculosis",
+      "bajada": "Científicos de la Universidad McMaster, en Canadá, descubrieron la saskemicina en una muestra de suelo recogida hace más de 20 años.",
+      "cuerpo": [
+        "El 16 de diciembre, un equipo de la Universidad McMaster publicó en la revista Nature el hallazgo de la saskemicina, un antibiótico producido por una bacteria que vivía en la tierra de un campo de Saskatchewan, en Canadá.",
+        "La muestra se había guardado en un archivo por más de dos décadas. En el laboratorio, el compuesto frenó el crecimiento de las bacterias que causan la tuberculosis, bloqueando la maquinaria con la que fabrican sus proteínas. El líder del estudio, Gerry Wright, lo llamó el antibiótico más potente que ha aislado su laboratorio.",
+        "Todavía falta mucho para que llegue a los pacientes, porque solo se ha probado en el laboratorio. Pero es una gran esperanza contra la tuberculosis, la enfermedad bacteriana que más vidas cobra en el mundo."
+      ],
+      "dato": "20+",
+      "datoTexto": "años pasó guardada la muestra de tierra antes de revelar su secreto",
+      "fuente": "Science News y CP24, sobre un estudio en Nature",
+      "url": "https://sciencenews.org/article/soil-potent-antibiotic-tuberculosis-tb"
+    },
+    {
+      "seccion": "Salud",
+      "icono": "corazon",
+      "titulo": "El agua limpia y los baños dignos han salvado 3,8 millones de vidas",
+      "bajada": "Un informe de la OMS calcula cuántas muertes se evitaron desde el año 2000 gracias a mejor agua, saneamiento e higiene.",
+      "cuerpo": [
+        "La Organización Mundial de la Salud publicó en diciembre un informe que revisa la situación de 183 países entre los años 2000 y 2023. Su conclusión: mejorar el acceso a agua potable, saneamiento e higiene evitó unos 3,8 millones de muertes.",
+        "Solo en 2023 se salvaron cerca de 285 mil vidas. Las muertes atribuidas a la falta de agua segura y saneamiento cayeron alrededor de un 58% desde el año 2000, sobre todo por enfermedades diarreicas.",
+        "El director general de la OMS, Tedros Adhanom Ghebreyesus, recordó que este progreso no fue casualidad, sino fruto de inversión y de decisiones políticas. La OMS también advierte que el avance se ha hecho más lento y que aún queda mucho por hacer."
+      ],
+      "dato": "3,8 M",
+      "datoTexto": "de vidas salvadas desde el año 2000 gracias a agua, saneamiento e higiene",
+      "fuente": "Organización Mundial de la Salud, vía Demócrata y Kenya News",
+      "url": "https://www.democrata.es/en/health/the-who-estimates-at-3-8-million-the-lives-saved-since-2000-through-better-water-sanitation-and-hygiene-services/"
+    },
+    {
+      "seccion": "Planeta",
+      "icono": "onda",
+      "titulo": "Brasil crea un refugio para el jaguar en el Pantanal",
+      "bajada": "La nueva área protegida completa un corredor para la vida silvestre que, junto a zonas de Bolivia, es más grande que Bélgica.",
+      "cuerpo": [
+        "El 10 de diciembre, el estado de Mato Grosso, en Brasil, creó por decreto el Refugio de Vida Silvestre Onça-Pintada, que significa “jaguar” en portugués. Protege unas 45 mil hectáreas de humedales en el norte del Pantanal, el humedal tropical más grande del mundo.",
+        "El refugio une el Parque Estatal Encontro das Águas con el Parque Nacional del Pantanal Matogrossense. Así se completa un corredor que, sumado a áreas vecinas en Bolivia, alcanza unos 3,5 millones de hectáreas para que los jaguares puedan moverse con libertad.",
+        "El proyecto contó con el apoyo de la organización Panthera y unos 15 millones de dólares de distintos donantes. Es una buena noticia para el felino más grande de América y para un ecosistema que sufre incendios cada vez más frecuentes."
+      ],
+      "dato": "3,5 M",
+      "datoTexto": "de hectáreas de corredor para el jaguar entre Brasil y Bolivia",
+      "fuente": "Discover Wildlife y Wanderlust",
+      "url": "https://www.discoverwildlife.com/mammals/jaguar-wildlife-refuge-brazil-pantanal"
+    }
+  ]
+}

@@ -1,6 +1,21 @@
 {
-  "actualizado": "2026-12-19T10:38:19.046Z",
+  "actualizado": "2026-12-20T10:46:11.316Z",
   "ediciones": [
+    {
+      "fecha": "2026-12-20",
+      "numero": 4,
+      "titular": "Lo pequeño también cambia el mundo",
+      "noticias": [
+        "El nuevo Hospital del Salvador y el Instituto de Geriatría ya tienen sus llaves",
+        "Una chinita nueva para la ciencia vive a más de 4.000 metros en Atacama",
+        "Un puñado de tierra guardaba un potente antibiótico contra la tuberculosis",
+        "El agua limpia y los baños dignos han salvado 3,8 millones de vidas",
+        "Brasil crea un refugio para el jaguar en el Pantanal"
+      ],
+      "pdf": "revista/pdf/2026-12-20.pdf",
+      "portada": "revista/portadas/2026-12-20.jpg",
+      "og": "revista/og/2026-12-20.jpg"
+    },
     {
       "fecha": "2026-12-19",
       "numero": 3,
