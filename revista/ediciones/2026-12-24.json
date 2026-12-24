@@ -1,0 +1,86 @@
+{
+  "fecha": "2026-12-24",
+  "numero": 5,
+  "portada": {
+    "titular": "Mirar al cielo en Nochebuena",
+    "bajada": "Chile tendrá una antena para hablar con naves lejanas, telescopios en Chile resuelven un misterio de 80 años, un robot chileno navega la Antártica, el auto eléctrico gana en China y Nigeria vence al ébola."
+  },
+  "editorial": "Esta noche muchos vamos a mirar al cielo esperando algo bonito. Por eso me alegró tanto encontrar estas noticias: Chile tendrá una antena gigante para escuchar a las naves que viajan lejos, y desde nuestros cerros unos telescopios aclararon un misterio que llevaba más de ochenta años sin respuesta. También hay buenas noticias aquí abajo, en el mar helado de la Antártica, en las calles de China y en Nigeria. Te dejo esta edición como un pequeño regalo antes de la cena. Feliz Nochebuena, y que mañana sea una Navidad llena de abrazos.",
+  "noticias": [
+    {
+      "seccion": "Chile",
+      "icono": "onda",
+      "titulo": "Chile tendrá una antena gigante para comunicarse con naves espaciales",
+      "bajada": "Chile y la Agencia Espacial Europea firmaron un acuerdo para instalar una antena de espacio profundo en La Silla, en la Región de Coquimbo.",
+      "cuerpo": [
+        "El 22 de diciembre, Chile y la Agencia Espacial Europea (ESA) firmaron en París un acuerdo para instalar una antena de espacio profundo de 35 metros en el Observatorio La Silla, en la Región de Coquimbo. Servirá para recibir información de naves y sondas que viajan lejos de la Tierra.",
+        "Según la Cancillería, Chile será el cuarto país con una antena de este tipo de la red de la ESA, después de Argentina, España y Australia. Los científicos chilenos podrán usar el 10% del tiempo de la antena, y la ESA financiará estadías de hasta un año para tres investigadores chilenos cada año.",
+        "El acuerdo también contempla unos 40 millones de euros en contratos para empresas chilenas, para el montaje y la mantención de la antena. Ahora falta que el Congreso Nacional lo ratifique."
+      ],
+      "dato": "35 m",
+      "datoTexto": "de diámetro tendrá la antena de espacio profundo en La Silla",
+      "fuente": "Cancillería, vía BioBioChile, CNN Chile y Cooperativa",
+      "url": "https://www.biobiochile.cl/noticias/ciencia-y-tecnologia/astronomia/2026/12/22/chile-firma-acuerdo-con-la-esa-para-instalar-una-antena-gigante-del-espacio-profundo-en-la-silla.shtml"
+    },
+    {
+      "seccion": "Ciencia",
+      "icono": "estrella",
+      "titulo": "Desde Chile resuelven un misterio de más de 80 años sobre las nebulosas",
+      "bajada": "Con cuatro telescopios en Las Campanas, un equipo hizo un mapa de la nebulosa de la Laguna y explicó por qué dos métodos daban cifras distintas de oxígeno.",
+      "cuerpo": [
+        "Durante más de 80 años, los astrónomos tuvieron un problema: al medir el oxígeno de una misma nube de gas en el espacio, los dos métodos más usados entregaban resultados distintos. Un equipo liderado por la astrónoma Amrita Singh encontró la explicación.",
+        "Para lograrlo usaron el Local Volume Mapper, un conjunto de cuatro telescopios ultrarrápidos instalado en el Observatorio Las Campanas, en Chile. Con ellos hicieron un mapa detallado de la nebulosa de la Laguna y descubrieron que la temperatura del gas varía mucho de un lugar a otro.",
+        "Al tomar en cuenta esas diferencias de temperatura, los dos métodos por fin coincidieron. El hallazgo ayudará a entender mejor la historia de cómo nacen las estrellas en las galaxias, y el equipo ya estudia si ocurre lo mismo en otras nebulosas."
+      ],
+      "dato": "80+",
+      "datoTexto": "años llevaba sin resolverse el misterio del oxígeno en las nebulosas",
+      "fuente": "BioBioChile y The Brighter Side of News",
+      "url": "https://www.biobiochile.cl/noticias/ciencia-y-tecnologia/astronomia/2026/12/22/con-cuatro-telescopios-en-chile-resuelven-un-misterio-que-intrigo-a-astronomos-por-mas-de-80-anos.shtml"
+    },
+    {
+      "seccion": "Antártica",
+      "icono": "sol",
+      "titulo": "Un robot submarino chileno completa su primera misión en la Antártica",
+      "bajada": "El glider del Instituto Antártico Chileno navegó solo durante 14 días y recorrió 236 kilómetros midiendo el océano austral.",
+      "cuerpo": [
+        "El Instituto Antártico Chileno (INACH) completó con éxito la primera misión de un glider chileno en aguas antárticas. Un glider es un pequeño vehículo submarino autónomo, que navega sin tripulación y va tomando datos del océano.",
+        "Durante 14 días recorrió 236 kilómetros entre Bahía Fildes, Monte Orcas, Isla Nelson y el estrecho de Bransfield, como parte de la Expedición Científica Antártica número 63. Después fue recuperado sin problemas.",
+        "En el camino registró en tiempo real la temperatura, la salinidad, el oxígeno, la clorofila y las corrientes del agua. El equipo, financiado por ANID, ayudará a entender cómo está cambiando uno de los mares más importantes del planeta."
+      ],
+      "dato": "236 km",
+      "datoTexto": "navegó el glider chileno por el océano austral, sin tripulación",
+      "fuente": "INACH, vía BioBioChile y Radio Polar",
+      "url": "https://www.biobiochile.cl/noticias/ciencia-y-tecnologia/ciencia/2026/12/22/chile-despliega-con-exito-su-primer-vehiculo-submarino-autonomo-en-aguas-de-la-antartica.shtml"
+    },
+    {
+      "seccion": "Planeta",
+      "icono": "hoja",
+      "titulo": "En China ya se venden más autos eléctricos que a combustión",
+      "bajada": "Por primera vez en un período de 12 meses, los autos 100% eléctricos superaron a los de bencina, diésel e híbridos convencionales.",
+      "cuerpo": [
+        "Según un análisis del centro de estudios de energía Ember, publicado en diciembre, los autos completamente eléctricos fueron el 41% de los autos nuevos inscritos en China en los 12 meses hasta noviembre de 2026. Los autos a combustión, incluidos los híbridos convencionales, llegaron al 40%.",
+        "Solo en noviembre se vendieron 899 mil autos eléctricos en China, un récord, frente a 471 mil autos a combustión. Hace dos años, los autos a combustión todavía eran más de la mitad del mercado.",
+        "La diferencia todavía es estrecha, pero marca un cambio histórico en el mercado de autos más grande del mundo. Menos combustibles fósiles significa un aire más limpio en las ciudades y menos emisiones para el planeta."
+      ],
+      "dato": "41%",
+      "datoTexto": "de los autos nuevos en China en el último año fueron 100% eléctricos",
+      "fuente": "Ember, vía Electrek y The Driven",
+      "url": "https://ember-energy.org/latest-updates/fully-electric-cars-outsell-combustion-cars-in-china-for-the-first-time-over-a-12-month-period"
+    },
+    {
+      "seccion": "Salud",
+      "icono": "corazon",
+      "titulo": "Nigeria se declara libre de ébola sin un solo contagio local",
+      "bajada": "Tras 42 días sin nuevos casos, el país cerró la alerta. Ninguno de los 62 contactos del único caso se enfermó.",
+      "cuerpo": [
+        "El 7 de diciembre, el ministro de Salud de Nigeria, Muhammad Ali Pate, declaró al país libre de ébola. Lo hizo después de 42 días seguidos sin nuevos contagios, el plazo que recomienda la Organización Mundial de la Salud.",
+        "Nigeria solo tuvo un caso, una paciente que había llegado desde el extranjero y que fue evacuada a Suiza, donde se recuperó. Las autoridades siguieron de cerca a sus 62 contactos durante 21 días, y ninguno desarrolló la enfermedad.",
+        "El director general de la OMS, Tedros Adhanom Ghebreyesus, felicitó a Nigeria por lograr cero transmisión. Es una muestra de que una respuesta rápida y ordenada puede frenar un virus peligroso antes de que se propague."
+      ],
+      "dato": "62",
+      "datoTexto": "contactos vigilados durante 21 días, y ninguno se contagió",
+      "fuente": "Al Jazeera y Nairametrics",
+      "url": "https://www.aljazeera.com/news/2026/12/7/government-declares-nigeria-ebola-free-after-42-days-without-infection"
+    }
+  ]
+}

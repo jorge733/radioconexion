@@ -1,6 +1,21 @@
 {
-  "actualizado": "2026-12-20T10:46:11.316Z",
+  "actualizado": "2026-12-24T10:44:20.011Z",
   "ediciones": [
+    {
+      "fecha": "2026-12-24",
+      "numero": 5,
+      "titular": "Mirar al cielo en Nochebuena",
+      "noticias": [
+        "Chile tendrá una antena gigante para comunicarse con naves espaciales",
+        "Desde Chile resuelven un misterio de más de 80 años sobre las nebulosas",
+        "Un robot submarino chileno completa su primera misión en la Antártica",
+        "En China ya se venden más autos eléctricos que a combustión",
+        "Nigeria se declara libre de ébola sin un solo contagio local"
+      ],
+      "pdf": "revista/pdf/2026-12-24.pdf",
+      "portada": "revista/portadas/2026-12-24.jpg",
+      "og": "revista/og/2026-12-24.jpg"
+    },
     {
       "fecha": "2026-12-20",
       "numero": 4,
